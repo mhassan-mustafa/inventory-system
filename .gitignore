@@ -14,3 +14,6 @@ __pycache__/
 .DS_Store
 .idea/
 .vscode/
+
+# Created by the curl examples in the README
+cookies.txt

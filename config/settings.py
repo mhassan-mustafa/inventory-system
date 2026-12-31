@@ -55,6 +55,9 @@ ROOT_URLCONF = "config.urls"
 # The entry point used by production web servers.
 WSGI_APPLICATION = "config.wsgi.application"
 
+# Return JSON instead of an HTML page when the CSRF check fails.
+CSRF_FAILURE_VIEW = "core.views.csrf_failure"
+
 # No template engine: every view in this project returns JSON.
 TEMPLATES = []
 

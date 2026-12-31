@@ -107,3 +107,21 @@ empty database (change `DB_NAME` in `.env`) so the tables match the code.
 - **Why:** JSON has no idea what a model is, so each object must become a dict first. DRF serializers automate this later.
 - **Try it:** `GET /api/products/` and `GET /api/products/1/`. IDs may differ in your database.
 - **Exercise:** request a product that does not exist. Why is the response HTML instead of JSON? Step 7 fixes it.
+
+#### Step 6: Create, update and delete, with validation and CSRF
+
+- **Concepts:** HTTP methods and status codes, `full_clean()`, `ValidationError`, `ProtectedError`, CSRF protection.
+- **Why:** never trust input. Models know their own rules, but Django only checks them when you call `full_clean()`.
+- **Sending writes from Postman:**
+  1. Send `GET /api/csrf/`. Postman stores the `csrftoken` cookie, and the token is in the response.
+  2. Add the header `X-CSRFToken: <token>` to every POST, PATCH and DELETE.
+  3. Use the same host each time. `localhost` and `127.0.0.1` have separate cookies.
+- **The same with curl:**
+
+  ```bash
+  TOKEN=$(curl -s -c cookies.txt localhost:8000/api/csrf/ | python3 -c "import sys,json; print(json.load(sys.stdin)['csrf_token'])")
+  curl -b cookies.txt -H "X-CSRFToken: $TOKEN" -H "Content-Type: application/json" \
+       -d '{"name": "Printers"}' localhost:8000/api/categories/
+  ```
+
+- **Exercise:** send a POST without the header, then a product with a negative price and an unknown field. Look at each status code.
