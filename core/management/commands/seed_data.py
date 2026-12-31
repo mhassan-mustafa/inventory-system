@@ -5,13 +5,17 @@ Any file in <app>/management/commands/ becomes a manage.py command with the
 same name: uv run manage.py seed_data
 """
 
+import random
+from datetime import timedelta
 from decimal import Decimal
 
 from django.core.management.base import BaseCommand
 from django.db import transaction
+from django.utils import timezone
 
 from catalog.models import Category, Product, ProductSpecification, ProductSupplier, Supplier
 from core import sample_data
+from orders.models import Customer, Order, OrderItem
 
 
 class Command(BaseCommand):
@@ -31,15 +35,21 @@ class Command(BaseCommand):
             self.delete_everything()
 
         self.create_catalog()
+        self.create_customers()
+        if not Order.objects.exists():
+            self.create_orders()
 
         self.stdout.write(
             self.style.SUCCESS(
-                f"Done: {Category.objects.count()} categories, {Product.objects.count()} products."
+                f"Done: {Category.objects.count()} categories, {Product.objects.count()} products, "
+                f"{Customer.objects.count()} customers, {Order.objects.count()} orders."
             )
         )
 
     def delete_everything(self):
         # Children before parents, because the foreign keys use PROTECT.
+        Order.objects.all().delete()
+        Customer.objects.all().delete()
         Product.objects.all().delete()
         Category.objects.all().delete()
         Supplier.objects.all().delete()
@@ -90,3 +100,43 @@ class Command(BaseCommand):
                         "warranty_months": warranty,
                     },
                 )
+
+    def create_customers(self):
+        for name, email, city in sample_data.CUSTOMERS:
+            Customer.objects.get_or_create(email=email, defaults={"name": name, "city": city})
+
+    def create_orders(self):
+        # A fixed seed makes "random" choices the same for the whole team.
+        rng = random.Random(42)
+        customers = list(Customer.objects.order_by("pk"))
+        products = list(Product.objects.filter(stock_quantity__gt=20).order_by("pk"))
+        now = timezone.now()
+
+        for number in range(sample_data.ORDER_COUNT):
+            # Oldest first, spread over about six months.
+            age_in_days = (sample_data.ORDER_COUNT - number) * 4
+            order = Order.objects.create(
+                customer=rng.choice(customers),
+                placed_at=now - timedelta(days=age_in_days),
+                status=self.pick_status(rng, age_in_days),
+            )
+            # bulk_create inserts all rows with one query.
+            OrderItem.objects.bulk_create(
+                OrderItem(
+                    order=order,
+                    product=product,
+                    quantity=rng.randint(1, 3),
+                    unit_price=product.price,
+                )
+                for product in rng.sample(products, k=rng.randint(1, 4))
+            )
+
+    def pick_status(self, rng, age_in_days):
+        """Old orders are finished, recent ones are still in progress."""
+        if rng.random() < 0.1:
+            return Order.Status.CANCELLED
+        if age_in_days > 30:
+            return Order.Status.DELIVERED
+        if age_in_days > 12:
+            return Order.Status.SHIPPED
+        return Order.Status.PENDING

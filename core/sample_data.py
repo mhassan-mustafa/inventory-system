@@ -66,3 +66,17 @@ SPECIFICATIONS = {
     "OFF-001": (14500, "65 x 65 x 120 cm", 36),
     "OFF-002": (32000, "140 x 70 x 125 cm", 60),
 }
+
+# (name, email, city)
+CUSTOMERS = [
+    ("Bright Studio", "office@brightstudio.example", "Lahore"),
+    ("Cedar Clinic", "admin@cedarclinic.example", "Karachi"),
+    ("Delta School", "it@deltaschool.example", "Islamabad"),
+    ("Evergreen Cafe", "hello@evergreen.example", "Lahore"),
+    ("Falcon Logistics", "supply@falcon.example", "Karachi"),
+    ("Grand Hotel", "purchasing@grandhotel.example", "Islamabad"),
+    ("Harbor Law", "office@harborlaw.example", "Karachi"),
+    ("Iqra Bookstore", "contact@iqrabooks.example", "Lahore"),
+]
+
+ORDER_COUNT = 40

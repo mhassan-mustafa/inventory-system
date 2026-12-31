@@ -179,3 +179,10 @@ empty database (change `DB_NAME` in `.env`) so the tables match the code.
 - **Storage:** files go to the local `media/` folder. Django's storage system is replaceable, so moving to cloud storage later needs a settings change, not new views.
 - **Try it:** in Postman, open "Upload product image", choose a file and send it. Then open the `image_url` in the browser.
 - **Exercise:** rename a text file to `photo.png` and upload it. Which line rejects it?
+
+#### Step 12: Customers, orders and model methods
+
+- **Concepts:** `TextChoices`, model methods, `get_queryset()`, `CASCADE` vs `PROTECT`, callable defaults, `bulk_create`.
+- **Why:** rules about one object belong on the model. `order.total()` gives the same answer in a view, a command or the shell.
+- **Note:** orders are read-only for now. Creating one must also reduce stock safely, which is the topic of step 14.
+- **Exercise:** add a method `Customer.total_spent()`. Should cancelled orders count?

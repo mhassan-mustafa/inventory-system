@@ -96,3 +96,26 @@ Product.objects.order_by("name", "pk")[5:10]    # LIMIT 5 OFFSET 5
 ```
 
 </details>
+
+## Step 12: Orders
+
+1. List the orders of customers in Lahore that are still pending.
+2. Which customers have never placed an order?
+3. Find all orders that contain a product from the "Audio" category, without duplicates.
+4. Find orders placed in the last 30 days.
+5. Use a model method to print the total of the newest order.
+
+<details><summary>Answers</summary>
+
+```python
+from datetime import timedelta
+from django.utils import timezone
+
+Order.objects.filter(customer__city="Lahore", status=Order.Status.PENDING)
+Customer.objects.filter(orders__isnull=True)
+Order.objects.filter(items__product__category__name="Audio").distinct()
+Order.objects.filter(placed_at__gte=timezone.now() - timedelta(days=30))
+Order.objects.first().total()    # Meta.ordering puts the newest first
+```
+
+</details>

@@ -39,6 +39,7 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "core",
     "catalog",
+    "orders",
 ]
 
 # Every request passes through these from top to bottom, and every response
