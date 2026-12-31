@@ -1,0 +1,16 @@
+# Secrets and local configuration. Commit .env.example instead.
+.env
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+
+# Uploaded files and collected static files are generated, not source code
+/media/
+/staticfiles/
+
+# Editors and OS
+.DS_Store
+.idea/
+.vscode/

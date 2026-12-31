@@ -1,0 +1,70 @@
+# Inventory and Order Management: a core Django learning project
+
+A back-office API for a small retail business: products, suppliers, stock,
+customers and orders. It uses **core Django only** and returns JSON from every
+endpoint.
+
+The project is built one commit at a time. Each commit introduces a few Django
+concepts, and its message explains what was added, why, and how to try it.
+
+**Left out on purpose:** Django REST Framework, Django admin, templates, forms,
+users, authentication and permissions. They come in later phases.
+
+## Setup
+
+You need [uv](https://docs.astral.sh/uv/) and a local PostgreSQL server.
+
+1. Install the dependencies. uv creates `.venv` and installs the exact versions
+   recorded in `uv.lock`.
+
+   ```bash
+   uv sync
+   ```
+
+2. Create an empty database called `inventory_db`, in pgAdmin or in `psql`:
+
+   ```sql
+   CREATE DATABASE inventory_db;
+   ```
+
+3. Create your local settings file, then put your PostgreSQL password in it.
+
+   ```bash
+   cp .env.example .env
+   ```
+
+4. Check that Django can start and reach the database.
+
+   ```bash
+   uv run manage.py check --database default
+   ```
+
+`uv run` runs a command inside the project's virtual environment, so you don't
+need to activate it.
+
+## Following the project step by step
+
+Every milestone has a Git tag, from `step-01` to `step-19`.
+
+```bash
+git log --reverse          # read the commits as a story
+git show step-03           # see what one milestone changed
+git switch --detach step-03  # put your files at that point
+git switch main            # come back to the latest version
+```
+
+Newer steps add database tables. When you jump to an older step, use a separate
+empty database (change `DB_NAME` in `.env`) so the tables match the code.
+
+## Milestones
+
+### Beginner
+
+#### Step 1: Project setup
+
+- **Concepts:** project structure, settings, environment variables, PostgreSQL connection.
+- **Why:** passwords stay out of Git, and every developer can use their own database.
+- **Files:** `manage.py` runs commands, `config/settings.py` configures the project,
+  `config/urls.py` is the starting point for URLs, `config/wsgi.py` is for web servers.
+- **Exercise:** remove `SECRET_KEY` from `.env` and run `check`. Why is failing at
+  startup better than failing later?
