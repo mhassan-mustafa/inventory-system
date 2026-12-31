@@ -15,6 +15,8 @@ from django.utils import timezone
 
 from catalog.models import Category, Product, ProductSpecification, ProductSupplier, Supplier
 from core import sample_data
+from inventory.models import StockMovement
+from inventory.services import change_stock
 from orders.models import Customer, Order
 from orders.services import change_status, place_order
 
@@ -70,16 +72,20 @@ class Command(BaseCommand):
             )
 
         for category, name, sku, price, stock, reorder_level in sample_data.PRODUCTS:
-            product, _ = Product.objects.get_or_create(
+            product, created = Product.objects.get_or_create(
                 sku=sku,
                 defaults={
                     "category": categories[category],
                     "name": name,
                     "price": price,
-                    "stock_quantity": stock,
                     "reorder_level": reorder_level,
                 },
             )
+            if created and stock:
+                movement = change_stock(product.pk, stock, StockMovement.Kind.OPENING)
+                # Date it before the oldest sample order.
+                movement.created_at = timezone.now() - timedelta(days=365)
+                movement.save()
 
             for supplier, cost_share, days in sample_data.SUPPLIERS_BY_CATEGORY[category]:
                 ProductSupplier.objects.get_or_create(
@@ -124,8 +130,10 @@ class Command(BaseCommand):
             )
             for status in self.pick_statuses(rng, age_in_days):
                 change_status(order.pk, status)
-            # update() runs one UPDATE without loading or saving the object.
-            Order.objects.filter(pk=order.pk).update(placed_at=now - timedelta(days=age_in_days))
+            # update() runs one UPDATE without loading or saving any object.
+            placed_at = now - timedelta(days=age_in_days)
+            Order.objects.filter(pk=order.pk).update(placed_at=placed_at)
+            order.stock_movements.update(created_at=placed_at)
 
     def pick_statuses(self, rng, age_in_days):
         """Return the steps an order went through. Old orders are finished."""

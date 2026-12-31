@@ -29,4 +29,5 @@ urlpatterns = [
         {"new_status": Order.Status.CANCELLED},
         name="order-cancel",
     ),
+    path("reports/sales/", views.sales_report, name="sales-report"),
 ]

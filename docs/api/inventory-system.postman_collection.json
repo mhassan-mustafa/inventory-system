@@ -1296,7 +1296,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"category_id\": {{category_id}},\n  \"name\": \"Laser Printer\",\n  \"sku\": \"PRI-001\",\n  \"description\": \"Black and white laser printer.\",\n  \"price\": \"199.00\",\n  \"stock_quantity\": 20,\n  \"reorder_level\": 5\n}",
+              "raw": "{\n  \"category_id\": {{category_id}},\n  \"name\": \"Laser Printer\",\n  \"sku\": \"PRI-001\",\n  \"description\": \"Black and white laser printer.\",\n  \"price\": \"199.00\",\n  \"reorder_level\": 5\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1313,7 +1313,7 @@
                 ""
               ]
             },
-            "description": "Creates a product.\n\n**Body fields**\n\n| Field | Required | Description |\n|---|---|---|\n| `category_id` | Yes | ID of an existing category. |\n| `name` | Yes | Up to 200 characters. |\n| `sku` | Yes | Unique stock code, up to 40 characters. |\n| `price` | Yes | Zero or more, at most 2 decimal places. A string or a number. |\n| `description` | No | Free text. |\n| `stock_quantity` | No | Whole number, default 0. |\n| `reorder_level` | No | Whole number, default 10. Stock at or below this counts as low. |\n| `is_active` | No | Default `true`. |"
+            "description": "Creates a product. New products start with a stock of 0. Add stock with \"Record stock movement\".\n\n**Body fields**\n\n| Field | Required | Description |\n|---|---|---|\n| `category_id` | Yes | ID of an existing category. |\n| `name` | Yes | Up to 200 characters. |\n| `sku` | Yes | Unique stock code, up to 40 characters. |\n| `price` | Yes | Zero or more, at most 2 decimal places. A string or a number. |\n| `description` | No | Free text. |\n| `reorder_level` | No | Whole number, default 10. Stock at or below this counts as low. |\n| `is_active` | No | Default `true`. |"
           },
           "response": [
             {
@@ -1333,7 +1333,7 @@
                 ],
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"category_id\": {{category_id}},\n  \"name\": \"Laser Printer\",\n  \"sku\": \"PRI-001\",\n  \"description\": \"Black and white laser printer.\",\n  \"price\": \"199.00\",\n  \"stock_quantity\": 20,\n  \"reorder_level\": 5\n}",
+                  "raw": "{\n  \"category_id\": {{category_id}},\n  \"name\": \"Laser Printer\",\n  \"sku\": \"PRI-001\",\n  \"description\": \"Black and white laser printer.\",\n  \"price\": \"199.00\",\n  \"reorder_level\": 5\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -1361,7 +1361,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"id\": 25,\n  \"name\": \"Laser Printer\",\n  \"sku\": \"PRI-001\",\n  \"category\": {\n    \"id\": 4,\n    \"name\": \"Accessories\"\n  },\n  \"description\": \"Black and white laser printer.\",\n  \"price\": \"199.00\",\n  \"stock_quantity\": 20,\n  \"reorder_level\": 5,\n  \"is_low_stock\": false,\n  \"is_active\": true,\n  \"image_url\": \"/static/core/no-image.svg\",\n  \"created_at\": \"2026-01-15T09:30:00Z\",\n  \"updated_at\": \"2026-01-15T09:30:00Z\",\n  \"specification\": null,\n  \"suppliers\": []\n}"
+              "body": "{\n  \"id\": 25,\n  \"name\": \"Laser Printer\",\n  \"sku\": \"PRI-001\",\n  \"category\": {\n    \"id\": 4,\n    \"name\": \"Accessories\"\n  },\n  \"description\": \"Black and white laser printer.\",\n  \"price\": \"199.00\",\n  \"stock_quantity\": 0,\n  \"reorder_level\": 5,\n  \"is_low_stock\": true,\n  \"is_active\": true,\n  \"image_url\": \"/static/core/no-image.svg\",\n  \"created_at\": \"2026-01-15T09:30:00Z\",\n  \"updated_at\": \"2026-01-15T09:30:00Z\",\n  \"specification\": null,\n  \"suppliers\": []\n}"
             },
             {
               "name": "400 Bad Request: required fields missing",
@@ -1469,7 +1469,7 @@
                 ],
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"category_id\": {{category_id}},\n  \"name\": \"Laser Printer\",\n  \"sku\": \"PRI-001\",\n  \"description\": \"Black and white laser printer.\",\n  \"price\": \"199.00\",\n  \"stock_quantity\": 20,\n  \"reorder_level\": 5\n}",
+                  "raw": "{\n  \"category_id\": {{category_id}},\n  \"name\": \"Laser Printer\",\n  \"sku\": \"PRI-001\",\n  \"description\": \"Black and white laser printer.\",\n  \"price\": \"199.00\",\n  \"reorder_level\": 5\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -1676,7 +1676,7 @@
                 ""
               ]
             },
-            "description": "Changes only the fields you send. Run \"Create product\" first.\n\n**Body fields**\n\n| Field | Required | Description |\n|---|---|---|\n| `category_id` | No | ID of an existing category. |\n| `name` | No | Up to 200 characters. |\n| `sku` | No | Unique stock code, up to 40 characters. |\n| `price` | No | Zero or more, at most 2 decimal places. A string or a number. |\n| `description` | No | Free text. |\n| `stock_quantity` | No | Whole number, default 0. |\n| `reorder_level` | No | Whole number, default 10. Stock at or below this counts as low. |\n| `is_active` | No | Default `true`. |"
+            "description": "Changes only the fields you send. Run \"Create product\" first.\n\n**Body fields**\n\n| Field | Required | Description |\n|---|---|---|\n| `category_id` | No | ID of an existing category. |\n| `name` | No | Up to 200 characters. |\n| `sku` | No | Unique stock code, up to 40 characters. |\n| `price` | No | Zero or more, at most 2 decimal places. A string or a number. |\n| `description` | No | Free text. |\n| `reorder_level` | No | Whole number, default 10. Stock at or below this counts as low. |\n| `is_active` | No | Default `true`. |"
           },
           "response": [
             {
@@ -1725,7 +1725,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"id\": 25,\n  \"name\": \"Laser Printer\",\n  \"sku\": \"PRI-001\",\n  \"category\": {\n    \"id\": 4,\n    \"name\": \"Accessories\"\n  },\n  \"description\": \"Black and white laser printer.\",\n  \"price\": \"189.00\",\n  \"stock_quantity\": 20,\n  \"reorder_level\": 8,\n  \"is_low_stock\": false,\n  \"is_active\": true,\n  \"image_url\": \"/static/core/no-image.svg\",\n  \"created_at\": \"2026-01-15T09:30:00Z\",\n  \"updated_at\": \"2026-01-15T09:30:00Z\",\n  \"specification\": null,\n  \"suppliers\": []\n}"
+              "body": "{\n  \"id\": 25,\n  \"name\": \"Laser Printer\",\n  \"sku\": \"PRI-001\",\n  \"category\": {\n    \"id\": 4,\n    \"name\": \"Accessories\"\n  },\n  \"description\": \"Black and white laser printer.\",\n  \"price\": \"189.00\",\n  \"stock_quantity\": 0,\n  \"reorder_level\": 8,\n  \"is_low_stock\": true,\n  \"is_active\": true,\n  \"image_url\": \"/static/core/no-image.svg\",\n  \"created_at\": \"2026-01-15T09:30:00Z\",\n  \"updated_at\": \"2026-01-15T09:30:00Z\",\n  \"specification\": null,\n  \"suppliers\": []\n}"
             },
             {
               "name": "400 Bad Request: invalid price",
@@ -1774,6 +1774,54 @@
               ],
               "cookie": [],
               "body": "{\n  \"errors\": {\n    \"price\": [\n      \"“cheap” value must be a decimal number.\"\n    ]\n  }\n}"
+            },
+            {
+              "name": "400 Bad Request: stock is read-only here",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "X-CSRFToken",
+                    "value": "{{csrf_token}}",
+                    "description": "Required for every POST, PATCH and DELETE."
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"stock_quantity\": 50\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/products/{{new_product_id}}/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "products",
+                    "{{new_product_id}}",
+                    ""
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"errors\": {\n    \"stock_quantity\": [\n      \"Unknown or read-only field.\"\n    ]\n  }\n}"
             },
             {
               "name": "404 Not Found: does not exist",
@@ -1967,7 +2015,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"id\": 25,\n  \"name\": \"Laser Printer\",\n  \"sku\": \"PRI-001\",\n  \"category\": {\n    \"id\": 4,\n    \"name\": \"Accessories\"\n  },\n  \"description\": \"Black and white laser printer.\",\n  \"price\": \"189.00\",\n  \"stock_quantity\": 20,\n  \"reorder_level\": 8,\n  \"is_low_stock\": false,\n  \"is_active\": true,\n  \"image_url\": \"/media/products/5f2b1c9e8d7a4f60b3c2d1e0f9a8b7c6.png\",\n  \"created_at\": \"2026-01-15T09:30:00Z\",\n  \"updated_at\": \"2026-01-15T09:30:00Z\",\n  \"specification\": null,\n  \"suppliers\": []\n}"
+              "body": "{\n  \"id\": 25,\n  \"name\": \"Laser Printer\",\n  \"sku\": \"PRI-001\",\n  \"category\": {\n    \"id\": 4,\n    \"name\": \"Accessories\"\n  },\n  \"description\": \"Black and white laser printer.\",\n  \"price\": \"189.00\",\n  \"stock_quantity\": 0,\n  \"reorder_level\": 8,\n  \"is_low_stock\": true,\n  \"is_active\": true,\n  \"image_url\": \"/media/products/5f2b1c9e8d7a4f60b3c2d1e0f9a8b7c6.png\",\n  \"created_at\": \"2026-01-15T09:30:00Z\",\n  \"updated_at\": \"2026-01-15T09:30:00Z\",\n  \"specification\": null,\n  \"suppliers\": []\n}"
             },
             {
               "name": "400 Bad Request: not an image",
@@ -3850,7 +3898,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"count\": 40,\n  \"page\": 1,\n  \"page_size\": 2,\n  \"total_pages\": 20,\n  \"has_next\": true,\n  \"has_previous\": false,\n  \"results\": [\n    {\n      \"id\": 40,\n      \"customer\": {\n        \"id\": 4,\n        \"name\": \"Evergreen Cafe\"\n      },\n      \"status\": \"pending\",\n      \"status_label\": \"Pending\",\n      \"placed_at\": \"2026-12-27T14:26:48.865Z\",\n      \"note\": \"\",\n      \"total\": \"1647.00\"\n    },\n    {\n      \"id\": 39,\n      \"customer\": {\n        \"id\": 8,\n        \"name\": \"Iqra Bookstore\"\n      },\n      \"status\": \"pending\",\n      \"status_label\": \"Pending\",\n      \"placed_at\": \"2026-12-23T14:26:48.865Z\",\n      \"note\": \"\",\n      \"total\": \"3597.00\"\n    }\n  ]\n}"
+              "body": "{\n  \"count\": 40,\n  \"page\": 1,\n  \"page_size\": 2,\n  \"total_pages\": 20,\n  \"has_next\": true,\n  \"has_previous\": false,\n  \"results\": [\n    {\n      \"id\": 40,\n      \"customer\": {\n        \"id\": 4,\n        \"name\": \"Evergreen Cafe\"\n      },\n      \"status\": \"pending\",\n      \"status_label\": \"Pending\",\n      \"placed_at\": \"2026-12-27T14:28:09.274Z\",\n      \"note\": \"\",\n      \"total\": \"1647.00\"\n    },\n    {\n      \"id\": 39,\n      \"customer\": {\n        \"id\": 8,\n        \"name\": \"Iqra Bookstore\"\n      },\n      \"status\": \"pending\",\n      \"status_label\": \"Pending\",\n      \"placed_at\": \"2026-12-23T14:28:09.274Z\",\n      \"note\": \"\",\n      \"total\": \"3597.00\"\n    }\n  ]\n}"
             },
             {
               "name": "200 OK: most valuable first",
@@ -3888,7 +3936,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"count\": 40,\n  \"page\": 1,\n  \"page_size\": 2,\n  \"total_pages\": 20,\n  \"has_next\": true,\n  \"has_previous\": false,\n  \"results\": [\n    {\n      \"id\": 34,\n      \"customer\": {\n        \"id\": 8,\n        \"name\": \"Iqra Bookstore\"\n      },\n      \"status\": \"shipped\",\n      \"status_label\": \"Shipped\",\n      \"placed_at\": \"2026-12-03T14:26:48.865Z\",\n      \"note\": \"\",\n      \"total\": \"4497.00\"\n    },\n    {\n      \"id\": 18,\n      \"customer\": {\n        \"id\": 2,\n        \"name\": \"Cedar Clinic\"\n      },\n      \"status\": \"delivered\",\n      \"status_label\": \"Delivered\",\n      \"placed_at\": \"2026-09-30T14:26:48.865Z\",\n      \"note\": \"\",\n      \"total\": \"4102.70\"\n    }\n  ]\n}"
+              "body": "{\n  \"count\": 40,\n  \"page\": 1,\n  \"page_size\": 2,\n  \"total_pages\": 20,\n  \"has_next\": true,\n  \"has_previous\": false,\n  \"results\": [\n    {\n      \"id\": 34,\n      \"customer\": {\n        \"id\": 8,\n        \"name\": \"Iqra Bookstore\"\n      },\n      \"status\": \"shipped\",\n      \"status_label\": \"Shipped\",\n      \"placed_at\": \"2026-12-03T14:28:09.274Z\",\n      \"note\": \"\",\n      \"total\": \"4497.00\"\n    },\n    {\n      \"id\": 18,\n      \"customer\": {\n        \"id\": 2,\n        \"name\": \"Cedar Clinic\"\n      },\n      \"status\": \"delivered\",\n      \"status_label\": \"Delivered\",\n      \"placed_at\": \"2026-09-30T14:28:09.274Z\",\n      \"note\": \"\",\n      \"total\": \"4102.70\"\n    }\n  ]\n}"
             },
             {
               "name": "200 OK: filtered by status",
@@ -3926,7 +3974,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"count\": 3,\n  \"page\": 1,\n  \"page_size\": 1,\n  \"total_pages\": 3,\n  \"has_next\": true,\n  \"has_previous\": false,\n  \"results\": [\n    {\n      \"id\": 40,\n      \"customer\": {\n        \"id\": 4,\n        \"name\": \"Evergreen Cafe\"\n      },\n      \"status\": \"pending\",\n      \"status_label\": \"Pending\",\n      \"placed_at\": \"2026-12-27T14:26:48.865Z\",\n      \"note\": \"\",\n      \"total\": \"1647.00\"\n    }\n  ]\n}"
+              "body": "{\n  \"count\": 3,\n  \"page\": 1,\n  \"page_size\": 1,\n  \"total_pages\": 3,\n  \"has_next\": true,\n  \"has_previous\": false,\n  \"results\": [\n    {\n      \"id\": 40,\n      \"customer\": {\n        \"id\": 4,\n        \"name\": \"Evergreen Cafe\"\n      },\n      \"status\": \"pending\",\n      \"status_label\": \"Pending\",\n      \"placed_at\": \"2026-12-27T14:28:09.274Z\",\n      \"note\": \"\",\n      \"total\": \"1647.00\"\n    }\n  ]\n}"
             },
             {
               "name": "400 Bad Request: unknown status",
@@ -4029,7 +4077,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"id\": 40,\n  \"customer\": {\n    \"id\": 4,\n    \"name\": \"Evergreen Cafe\"\n  },\n  \"status\": \"pending\",\n  \"status_label\": \"Pending\",\n  \"placed_at\": \"2026-12-27T14:26:48.865Z\",\n  \"note\": \"\",\n  \"total\": \"1647.00\",\n  \"items\": [\n    {\n      \"product_id\": 3,\n      \"product_name\": \"Student Laptop 14\",\n      \"sku\": \"LAP-003\",\n      \"quantity\": 3,\n      \"unit_price\": \"549.00\",\n      \"line_total\": \"1647.00\"\n    }\n  ]\n}"
+              "body": "{\n  \"id\": 40,\n  \"customer\": {\n    \"id\": 4,\n    \"name\": \"Evergreen Cafe\"\n  },\n  \"status\": \"pending\",\n  \"status_label\": \"Pending\",\n  \"placed_at\": \"2026-12-27T14:28:09.274Z\",\n  \"note\": \"\",\n  \"total\": \"1647.00\",\n  \"items\": [\n    {\n      \"product_id\": 3,\n      \"product_name\": \"Student Laptop 14\",\n      \"sku\": \"LAP-003\",\n      \"quantity\": 3,\n      \"unit_price\": \"549.00\",\n      \"line_total\": \"1647.00\"\n    }\n  ]\n}"
             },
             {
               "name": "404 Not Found: does not exist",
@@ -4827,6 +4875,640 @@
               ],
               "cookie": [],
               "body": "{\n  \"errors\": {\n    \"non_field_errors\": [\n      \"This order is delivered and cannot be changed to delivered.\"\n    ]\n  }\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Inventory / Stock movements",
+      "description": "The history of every stock change. Sales and cancellations are added automatically by orders.",
+      "item": [
+        {
+          "name": "List stock movements",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/stock-movements/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "stock-movements",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "product",
+                  "value": "{{product_id}}",
+                  "description": "Product ID.",
+                  "disabled": true
+                },
+                {
+                  "key": "kind",
+                  "value": "sale",
+                  "description": "`opening`, `restock`, `adjustment`, `sale` or `cancellation`.",
+                  "disabled": true
+                },
+                {
+                  "key": "page",
+                  "value": "1",
+                  "description": "Page number, starting at 1.",
+                  "disabled": true
+                },
+                {
+                  "key": "page_size",
+                  "value": "10",
+                  "description": "Items per page, 1 to 100. Default 10.",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Returns movements, newest first. `quantity` is negative when stock went out.\n\n**Query parameters** (all optional)\n\n| Name | Description |\n|---|---|\n| `product` | Product ID. |\n| `kind` | `opening`, `restock`, `adjustment`, `sale` or `cancellation`. |\n| `page` | Page number, starting at 1. |\n| `page_size` | Items per page, 1 to 100. Default 10. |"
+          },
+          "response": [
+            {
+              "name": "200 OK: first items",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/stock-movements/?page_size=2",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "stock-movements",
+                    ""
+                  ],
+                  "query": [
+                    {
+                      "key": "page_size",
+                      "value": "2"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"count\": 132,\n  \"page\": 1,\n  \"page_size\": 2,\n  \"total_pages\": 66,\n  \"has_next\": true,\n  \"has_previous\": false,\n  \"results\": [\n    {\n      \"id\": 132,\n      \"product\": {\n        \"id\": 22,\n        \"name\": \"8-Port Switch\",\n        \"sku\": \"NET-002\"\n      },\n      \"kind\": \"sale\",\n      \"quantity\": -1,\n      \"stock_after\": 68,\n      \"order_id\": 42,\n      \"note\": \"\",\n      \"created_at\": \"2026-01-15T09:30:00Z\"\n    },\n    {\n      \"id\": 131,\n      \"product\": {\n        \"id\": 22,\n        \"name\": \"8-Port Switch\",\n        \"sku\": \"NET-002\"\n      },\n      \"kind\": \"cancellation\",\n      \"quantity\": 2,\n      \"stock_after\": 69,\n      \"order_id\": 41,\n      \"note\": \"\",\n      \"created_at\": \"2026-01-15T09:30:00Z\"\n    }\n  ]\n}"
+            },
+            {
+              "name": "200 OK: history of one product",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/stock-movements/?product=1&page_size=2",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "stock-movements",
+                    ""
+                  ],
+                  "query": [
+                    {
+                      "key": "product",
+                      "value": "1"
+                    },
+                    {
+                      "key": "page_size",
+                      "value": "2"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"count\": 6,\n  \"page\": 1,\n  \"page_size\": 2,\n  \"total_pages\": 3,\n  \"has_next\": true,\n  \"has_previous\": false,\n  \"results\": [\n    {\n      \"id\": 126,\n      \"product\": {\n        \"id\": 1,\n        \"name\": \"UltraBook 13\",\n        \"sku\": \"LAP-001\"\n      },\n      \"kind\": \"sale\",\n      \"quantity\": -3,\n      \"stock_after\": 70,\n      \"order_id\": 39,\n      \"note\": \"\",\n      \"created_at\": \"2026-12-23T14:28:09.274Z\"\n    },\n    {\n      \"id\": 62,\n      \"product\": {\n        \"id\": 1,\n        \"name\": \"UltraBook 13\",\n        \"sku\": \"LAP-001\"\n      },\n      \"kind\": \"sale\",\n      \"quantity\": -3,\n      \"stock_after\": 73,\n      \"order_id\": 18,\n      \"note\": \"\",\n      \"created_at\": \"2026-09-30T14:28:09.274Z\"\n    }\n  ]\n}"
+            },
+            {
+              "name": "400 Bad Request: unknown kind",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/stock-movements/?kind=lost",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "stock-movements",
+                    ""
+                  ],
+                  "query": [
+                    {
+                      "key": "kind",
+                      "value": "lost"
+                    }
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"errors\": {\n    \"kind\": [\n      \"Choose one of: opening, restock, adjustment, sale, cancellation.\"\n    ]\n  }\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Record stock movement",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-CSRFToken",
+                "value": "{{csrf_token}}",
+                "description": "Required for every POST, PATCH and DELETE."
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"product_id\": {{product_id}},\n  \"kind\": \"restock\",\n  \"quantity\": 25,\n  \"note\": \"Delivery from supplier\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/stock-movements/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "stock-movements",
+                ""
+              ]
+            },
+            "description": "Adds or removes stock by hand and updates the product.\n\n**Body fields**\n\n| Field | Required | Description |\n|---|---|---|\n| `product_id` | Yes | ID of an existing product. |\n| `kind` | Yes | `restock` or `adjustment`. |\n| `quantity` | Yes | Whole number, not 0, up to 100000. Negative values are allowed only for adjustments. |\n| `note` | No | Up to 255 characters. |"
+          },
+          "response": [
+            {
+              "name": "201 Created: restocked",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-CSRFToken",
+                    "value": "{{csrf_token}}",
+                    "description": "Required for every POST, PATCH and DELETE."
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"product_id\": {{product_id}},\n  \"kind\": \"restock\",\n  \"quantity\": 25,\n  \"note\": \"Delivery from supplier\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/stock-movements/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "stock-movements",
+                    ""
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": 133,\n  \"product\": {\n    \"id\": 22,\n    \"name\": \"8-Port Switch\",\n    \"sku\": \"NET-002\"\n  },\n  \"kind\": \"restock\",\n  \"quantity\": 25,\n  \"stock_after\": 93,\n  \"order_id\": null,\n  \"note\": \"Delivery from supplier\",\n  \"created_at\": \"2026-01-15T09:30:00Z\"\n}"
+            },
+            {
+              "name": "201 Created: damaged items removed",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-CSRFToken",
+                    "value": "{{csrf_token}}",
+                    "description": "Required for every POST, PATCH and DELETE."
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"product_id\": {{product_id}},\n  \"kind\": \"adjustment\",\n  \"quantity\": -2,\n  \"note\": \"Damaged in storage\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/stock-movements/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "stock-movements",
+                    ""
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": 134,\n  \"product\": {\n    \"id\": 22,\n    \"name\": \"8-Port Switch\",\n    \"sku\": \"NET-002\"\n  },\n  \"kind\": \"adjustment\",\n  \"quantity\": -2,\n  \"stock_after\": 91,\n  \"order_id\": null,\n  \"note\": \"Damaged in storage\",\n  \"created_at\": \"2026-01-15T09:30:00Z\"\n}"
+            },
+            {
+              "name": "400 Bad Request: invalid values",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-CSRFToken",
+                    "value": "{{csrf_token}}",
+                    "description": "Required for every POST, PATCH and DELETE."
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"product_id\": 999999,\n  \"kind\": \"sale\",\n  \"quantity\": 0\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/stock-movements/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "stock-movements",
+                    ""
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"errors\": {\n    \"product_id\": [\n      \"Enter the ID of an existing product.\"\n    ],\n    \"kind\": [\n      \"Choose one of: restock, adjustment.\"\n    ],\n    \"quantity\": [\n      \"Enter a whole number up to 100000, but not 0.\"\n    ]\n  }\n}"
+            },
+            {
+              "name": "409 Conflict: not enough stock to remove",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-CSRFToken",
+                    "value": "{{csrf_token}}",
+                    "description": "Required for every POST, PATCH and DELETE."
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"product_id\": {{product_id}},\n  \"kind\": \"adjustment\",\n  \"quantity\": -90000\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/stock-movements/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "stock-movements",
+                    ""
+                  ]
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"errors\": {\n    \"non_field_errors\": [\n      \"Only 91 of 8-Port Switch in stock.\"\n    ]\n  }\n}"
+            },
+            {
+              "name": "403 Forbidden: CSRF token missing",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"product_id\": {{product_id}},\n  \"kind\": \"restock\",\n  \"quantity\": 25,\n  \"note\": \"Delivery from supplier\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/stock-movements/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "stock-movements",
+                    ""
+                  ]
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"errors\": {\n    \"csrf\": [\n      \"CSRF token missing. Get a token from /api/csrf/ first.\"\n    ]\n  }\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 201\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Reports",
+      "description": "Figures calculated by PostgreSQL.",
+      "item": [
+        {
+          "name": "Stock report",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/reports/stock/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "reports",
+                "stock",
+                ""
+              ]
+            },
+            "description": "Totals for all products and for each category. `value` is stock multiplied by selling price."
+          },
+          "response": [
+            {
+              "name": "200 OK: report",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/reports/stock/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "reports",
+                    "stock",
+                    ""
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"totals\": {\n    \"products\": 24,\n    \"units\": 2452,\n    \"low_stock\": 5,\n    \"out_of_stock\": 2,\n    \"value\": \"396268.70\"\n  },\n  \"by_category\": [\n    {\n      \"id\": 1,\n      \"name\": \"Laptops\",\n      \"product_count\": 4,\n      \"units\": 205,\n      \"value\": \"213395.00\"\n    },\n    {\n      \"id\": 2,\n      \"name\": \"Phones\",\n      \"product_count\": 4,\n      \"units\": 267,\n      \"value\": \"89614.00\"\n    },\n    {\n      \"id\": 3,\n      \"name\": \"Audio\",\n      \"product_count\": 4,\n      \"units\": 386,\n      \"value\": \"34198.00\"\n    },\n    {\n      \"id\": 5,\n      \"name\": \"Office\",\n      \"product_count\": 4,\n      \"units\": 459,\n      \"value\": \"26446.50\"\n    },\n    {\n      \"id\": 4,\n      \"name\": \"Accessories\",\n      \"product_count\": 4,\n      \"units\": 808,\n      \"value\": \"17670.50\"\n    },\n    {\n      \"id\": 6,\n      \"name\": \"Networking\",\n      \"product_count\": 4,\n      \"units\": 327,\n      \"value\": \"14944.70\"\n    }\n  ]\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Sales report",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/reports/sales/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "reports",
+                "sales",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "5",
+                  "description": "Number of best sellers, 1 to 50. Default 5.",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Revenue per month and the best-selling products. Cancelled orders are not counted.\n\n**Query parameters** (all optional)\n\n| Name | Description |\n|---|---|\n| `limit` | Number of best sellers, 1 to 50. Default 5. |"
+          },
+          "response": [
+            {
+              "name": "200 OK: report",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/reports/sales/?limit=3",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "reports",
+                    "sales",
+                    ""
+                  ],
+                  "query": [
+                    {
+                      "key": "limit",
+                      "value": "3"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"monthly_revenue\": [\n    {\n      \"month\": \"2026-07-01T00:00:00Z\",\n      \"revenue\": \"1325.00\",\n      \"orders\": 2\n    },\n    {\n      \"month\": \"2026-08-01T00:00:00Z\",\n      \"revenue\": \"8030.80\",\n      \"orders\": 7\n    },\n    {\n      \"month\": \"2026-09-01T00:00:00Z\",\n      \"revenue\": \"9940.10\",\n      \"orders\": 8\n    },\n    {\n      \"month\": \"2026-10-01T00:00:00Z\",\n      \"revenue\": \"3881.40\",\n      \"orders\": 5\n    },\n    {\n      \"month\": \"2026-11-01T00:00:00Z\",\n      \"revenue\": \"8371.50\",\n      \"orders\": 6\n    },\n    {\n      \"month\": \"2026-12-01T00:00:00Z\",\n      \"revenue\": \"12604.50\",\n      \"orders\": 7\n    }\n  ],\n  \"best_sellers\": [\n    {\n      \"product_id\": 22,\n      \"name\": \"8-Port Switch\",\n      \"sku\": \"NET-002\",\n      \"units_sold\": 17,\n      \"revenue\": \"714.00\"\n    },\n    {\n      \"product_id\": 10,\n      \"name\": \"Studio Headphones\",\n      \"sku\": \"AUD-002\",\n      \"units_sold\": 14,\n      \"revenue\": \"2086.00\"\n    },\n    {\n      \"product_id\": 3,\n      \"name\": \"Student Laptop 14\",\n      \"sku\": \"LAP-003\",\n      \"units_sold\": 12,\n      \"revenue\": \"6588.00\"\n    }\n  ]\n}"
+            },
+            {
+              "name": "400 Bad Request: invalid limit",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/reports/sales/?limit=0",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "reports",
+                    "sales",
+                    ""
+                  ],
+                  "query": [
+                    {
+                      "key": "limit",
+                      "value": "0"
+                    }
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"errors\": {\n    \"limit\": [\n      \"Choose a number from 1 to 50.\"\n    ]\n  }\n}"
             }
           ],
           "event": [

@@ -13,6 +13,7 @@ urlpatterns = [
     path("api/", include("core.urls")),
     path("api/", include("catalog.urls")),
     path("api/", include("orders.urls")),
+    path("api/", include("inventory.urls")),
 ]
 
 # Lets runserver deliver uploaded files. static() returns an empty list when

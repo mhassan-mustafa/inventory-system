@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     "core",
     "catalog",
     "orders",
+    "inventory",
 ]
 
 # Every request passes through these from top to bottom, and every response

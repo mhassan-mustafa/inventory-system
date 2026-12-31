@@ -204,3 +204,11 @@ empty database (change `DB_NAME` in `.env`) so the tables match the code.
 - **Order lifecycle:** `pending → shipped → delivered`, or `pending → cancelled`.
 - **Try it:** place an order in Postman and watch the product's stock drop. Cancel it, and the stock returns.
 - **Exercise:** remove `@transaction.atomic` from `place_order`, raise an exception after the first item, and place an order. What is left in the database? (Django also refuses `select_for_update` outside a transaction, so remove that too.)
+
+#### Step 15: Stock history and reports
+
+- **Concepts:** `aggregate` vs `annotate`, `GROUP BY` with `values()`, `Count(filter=...)`, `TruncMonth`, data migrations with `RunPython`.
+- **Why:** a single number cannot explain itself. The history shows why stock changed, and reports show what the data means.
+- **Changed behaviour:** products can no longer set `stock_quantity` directly. Use `/api/stock-movements/`.
+- **Try it:** `/api/reports/stock/`, `/api/reports/sales/` and `/api/stock-movements/?kind=sale`
+- **Exercise:** add a report with the revenue per customer city.

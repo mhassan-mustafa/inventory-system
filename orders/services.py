@@ -7,10 +7,11 @@ and the tests need them too, and because no single model owns them.
 
 from django.core.exceptions import ValidationError
 from django.db import transaction
-from django.db.models import F
 
 from catalog.models import Product
 from core.exceptions import BusinessRuleError
+from inventory.models import StockMovement
+from inventory.services import change_stock
 
 from .models import Order, OrderItem
 
@@ -51,7 +52,7 @@ def place_order(customer, quantities, note=""):
         OrderItem.objects.create(
             order=order, product=product, quantity=quantity, unit_price=product.price
         )
-        _change_stock(product, -quantity)
+        change_stock(product.pk, -quantity, StockMovement.Kind.SALE, order=order)
 
     return order
 
@@ -72,14 +73,9 @@ def change_status(order_id, new_status):
     order.save(update_fields=["status", "updated_at"])
 
     if new_status == Order.Status.CANCELLED:
-        for item in order.items.select_related("product").order_by("product_id"):
-            _change_stock(item.product, item.quantity)
+        for item in order.items.order_by("product_id"):
+            change_stock(
+                item.product_id, item.quantity, StockMovement.Kind.CANCELLATION, order=order
+            )
 
     return order
-
-
-def _change_stock(product, difference):
-    # F() makes PostgreSQL do the sum: SET stock_quantity = stock_quantity + x.
-    # "product.stock_quantity += x; product.save()" would write back a number
-    # that was read earlier, and could undo a change made in the meantime.
-    Product.objects.filter(pk=product.pk).update(stock_quantity=F("stock_quantity") + difference)

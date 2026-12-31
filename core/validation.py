@@ -48,6 +48,11 @@ def assign_fields(instance, data, allowed_fields):
         raise ValidationError(errors)
 
 
+def is_int(value):
+    # In Python, True is also an int, so isinstance() alone is not enough.
+    return isinstance(value, int) and not isinstance(value, bool)
+
+
 def error_messages(error):
     """Turn a ValidationError into a dict of field name -> list of messages."""
     if hasattr(error, "error_dict"):

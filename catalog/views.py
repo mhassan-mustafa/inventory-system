@@ -22,6 +22,8 @@ from .models import Category, Product
 from .serializers import category_to_dict, product_detail_to_dict, product_to_dict
 
 CATEGORY_FIELDS = ["name", "slug", "description"]
+# stock_quantity is missing on purpose. Stock changes only through
+# /api/stock-movements/ and orders, so that every change is recorded.
 # "category_id" is the real database column behind the "category" ForeignKey.
 PRODUCT_FIELDS = [
     "category_id",
@@ -29,7 +31,6 @@ PRODUCT_FIELDS = [
     "sku",
     "description",
     "price",
-    "stock_quantity",
     "reorder_level",
     "is_active",
 ]

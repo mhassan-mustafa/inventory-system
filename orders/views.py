@@ -2,25 +2,21 @@ from django.core.exceptions import ValidationError
 from django.http import HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404
 from django.utils.decorators import method_decorator
-from django.views.decorators.http import require_POST
+from django.views.decorators.http import require_GET, require_POST
 from django.views.generic.detail import BaseDetailView
 from django.views.generic.list import BaseListView
 
 from core.api_views import ApiView, JsonDetailMixin, JsonListMixin
 from core.decorators import api_errors, require_fields
 from core.query_params import apply_ordering, get_choice, get_int
-from core.validation import assign_fields
+from core.validation import assign_fields, is_int
 
 from .models import Customer, Order
+from .reports import best_sellers, monthly_revenue
 from .serializers import customer_to_dict, order_detail_to_dict, order_to_dict
 from .services import change_status, place_order
 
 CUSTOMER_FIELDS = ["name", "email", "phone", "city"]
-
-
-def is_int(value):
-    # In Python, True is also an int, so isinstance() alone is not enough.
-    return isinstance(value, int) and not isinstance(value, bool)
 
 
 def read_quantities(items):
@@ -136,3 +132,16 @@ def order_change_status(request, pk, new_status):
     get_object_or_404(Order, pk=pk)
     order = change_status(pk, new_status)
     return JsonResponse(order_detail_to_dict(order))
+
+
+@require_GET
+@api_errors
+def sales_report(request):
+    limit = get_int(request.GET, "limit")
+    if limit is None:
+        limit = 5
+    if not 1 <= limit <= 50:
+        raise ValidationError({"limit": ["Choose a number from 1 to 50."]})
+    return JsonResponse(
+        {"monthly_revenue": monthly_revenue(), "best_sellers": best_sellers(limit)}
+    )

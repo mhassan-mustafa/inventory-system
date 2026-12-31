@@ -138,3 +138,36 @@ Order.objects.with_totals().filter(total_amount__gt=2000)    # becomes SQL HAVIN
 ```
 
 </details>
+
+## Step 15: Grouping and reports
+
+1. Count the products in each category.
+2. Find the average product price per category.
+3. Find the total quantity ordered per city, without cancelled orders.
+4. Check that the stock of every product equals the sum of its movements.
+5. What is wrong with this query? Compare the numbers with the correct answer.
+
+```python
+Product.objects.annotate(
+    sold=Sum("order_items__quantity"),
+    moved=Sum("stock_movements__quantity"),
+)
+```
+
+<details><summary>Answers</summary>
+
+```python
+from django.db.models import Avg, Count, F, Sum
+
+Category.objects.annotate(n=Count("products")).values("name", "n")
+Category.objects.annotate(average=Avg("products__price")).values("name", "average")
+(OrderItem.objects.exclude(order__status="cancelled")
+    .values(city=F("order__customer__city")).annotate(units=Sum("quantity")))
+(Product.objects.annotate(total=Sum("stock_movements__quantity"))
+    .exclude(stock_quantity=0).exclude(total=F("stock_quantity")))    # should be empty
+```
+
+5: joining two "many" relations multiplies the rows, so both sums are too large.
+Use two separate queries, or a `Subquery` for each sum.
+
+</details>
