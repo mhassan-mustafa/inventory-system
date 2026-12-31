@@ -47,3 +47,32 @@ Only the first `for` runs a query. The first two lines just build it, and the se
 loop reuses the results cached on the QuerySet.
 
 </details>
+
+## Step 8: Relationships
+
+1. List all products delivered by "CableCo".
+2. List the suppliers of the product `LAP-001`, with their cost price.
+3. Find products that have no specification.
+4. Find products whose warranty is longer than 24 months.
+5. List suppliers that deliver anything in the "Audio" category. Why might a supplier appear twice?
+6. Link "Office World" to `ACC-004` with a cost price of 20. Then try to do it again.
+
+<details><summary>Answers</summary>
+
+```python
+Product.objects.filter(suppliers__name="CableCo")
+ProductSupplier.objects.filter(product__sku="LAP-001").values_list("supplier__name", "cost_price")
+Product.objects.filter(specification__isnull=True)
+Product.objects.filter(specification__warranty_months__gt=24)
+
+# The SQL JOIN returns one row per matching product, so remove duplicates:
+Supplier.objects.filter(products__category__name="Audio").distinct()
+
+stand = Product.objects.get(sku="ACC-004")
+office_world = Supplier.objects.get(name="Office World")
+stand.suppliers.add(office_world, through_defaults={"cost_price": 20})
+# add() silently skips an existing link. ProductSupplier.objects.create(...)
+# raises IntegrityError because of the unique constraint.
+```
+
+</details>

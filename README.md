@@ -132,3 +132,12 @@ empty database (change `DB_NAME` in `.env`) so the tables match the code.
 - **Why:** compare `catalog/views.py` before and after with `git show step-07`. The views now contain only what is unique to them.
 - **Exercise:** swap `@api_errors` and `@json_body` on one view, then send invalid JSON. Explain the result.
 - **Exercise:** write a `@log_call` decorator that prints the view's name and how long it took.
+
+### Intermediate
+
+#### Step 8: All relationship types
+
+- **Concepts:** `OneToOneField`, `ManyToManyField` with a `through` model, `UniqueConstraint`, nested JSON.
+- **Why:** real links often carry data. "Supplier X delivers product Y" also needs a cost price and a delivery time.
+- **Try it:** `migrate`, then `seed_data`, then open the detail page of a laptop. The list endpoint stays short, and the detail endpoint includes related records.
+- **Exercise:** do the "Step 8" questions in [docs/orm_exercises.md](docs/orm_exercises.md).

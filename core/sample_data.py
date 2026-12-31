@@ -37,3 +37,32 @@ PRODUCTS = [
     ("Networking", "USB Wi-Fi Adapter", "NET-003", "19.90", 150, 20),
     ("Networking", "Mesh Wi-Fi Kit", "NET-004", "229.00", 0, 5),
 ]
+
+# (name, email, phone)
+SUPPLIERS = [
+    ("Northwind Electronics", "sales@northwind.example", "+1 555 0100"),
+    ("Global Gadgets", "orders@globalgadgets.example", "+1 555 0101"),
+    ("Office World", "hello@officeworld.example", "+1 555 0102"),
+    ("CableCo", "contact@cableco.example", "+1 555 0103"),
+]
+
+# category -> [(supplier, cost as a share of the selling price, delivery days)]
+SUPPLIERS_BY_CATEGORY = {
+    "Laptops": [("Northwind Electronics", "0.70", 14), ("Global Gadgets", "0.74", 7)],
+    "Phones": [("Global Gadgets", "0.68", 10)],
+    "Audio": [("Global Gadgets", "0.55", 10), ("Northwind Electronics", "0.60", 5)],
+    "Accessories": [("CableCo", "0.40", 4)],
+    "Office": [("Office World", "0.60", 12)],
+    "Networking": [("Northwind Electronics", "0.62", 9), ("CableCo", "0.65", 6)],
+}
+
+# sku -> (weight in grams, dimensions, warranty in months)
+# Most products have no specification, so the optional side is visible too.
+SPECIFICATIONS = {
+    "LAP-001": (1190, "30 x 21 x 1.5 cm", 24),
+    "LAP-002": (1450, "34 x 23 x 1.6 cm", 24),
+    "LAP-004": (2800, "40 x 28 x 2.6 cm", 24),
+    "PHO-001": (178, "15 x 7 x 0.8 cm", 12),
+    "OFF-001": (14500, "65 x 65 x 120 cm", 36),
+    "OFF-002": (32000, "140 x 70 x 125 cm", 60),
+}

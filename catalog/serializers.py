@@ -15,6 +15,16 @@ def category_to_dict(category):
     }
 
 
+def supplier_to_dict(supplier):
+    return {
+        "id": supplier.id,
+        "name": supplier.name,
+        "email": supplier.email,
+        "phone": supplier.phone,
+        "is_active": supplier.is_active,
+    }
+
+
 def product_to_dict(product):
     return {
         "id": product.id,
@@ -29,4 +39,33 @@ def product_to_dict(product):
         "is_active": product.is_active,
         "created_at": product.created_at,
         "updated_at": product.updated_at,
+    }
+
+
+def product_detail_to_dict(product):
+    """Everything in product_to_dict, plus related records."""
+    # hasattr is the usual way to ask whether a reverse one-to-one exists.
+    if hasattr(product, "specification"):
+        specification = {
+            "weight_grams": product.specification.weight_grams,
+            "dimensions": product.specification.dimensions,
+            "warranty_months": product.specification.warranty_months,
+        }
+    else:
+        specification = None
+
+    return {
+        **product_to_dict(product),
+        "specification": specification,
+        # Going through the link table gives us its extra columns.
+        # product.suppliers.all() would return only the suppliers.
+        "suppliers": [
+            {
+                "id": link.supplier.id,
+                "name": link.supplier.name,
+                "cost_price": link.cost_price,
+                "lead_time_days": link.lead_time_days,
+            }
+            for link in product.supplier_links.all()
+        ],
     }

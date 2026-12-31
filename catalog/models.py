@@ -35,11 +35,30 @@ class Category(TimeStampedModel):
         super().save(*args, **kwargs)
 
 
+class Supplier(TimeStampedModel):
+    name = models.CharField(max_length=150, unique=True)
+    email = models.EmailField(blank=True)
+    phone = models.CharField(max_length=30, blank=True)
+    is_active = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ["name"]
+
+    def __str__(self):
+        return self.name
+
+
 class Product(TimeStampedModel):
     # ForeignKey = many products to one category. PROTECT refuses to delete a
     # category that still has products; CASCADE would delete them with it.
     # related_name gives the reverse side: category.products.all()
     category = models.ForeignKey(Category, on_delete=models.PROTECT, related_name="products")
+    # Many-to-many: a product has several suppliers, and a supplier delivers
+    # several products. `through` names our own table for the link, because the
+    # link itself carries data (cost price, delivery time).
+    suppliers = models.ManyToManyField(
+        Supplier, through="ProductSupplier", related_name="products", blank=True
+    )
     name = models.CharField(max_length=200)
     sku = models.CharField("SKU", max_length=40, unique=True)
     description = models.TextField(blank=True)
@@ -69,3 +88,40 @@ class Product(TimeStampedModel):
     def is_low_stock(self):
         """A model property: business logic that lives next to the data."""
         return self.stock_quantity <= self.reorder_level
+
+
+class ProductSpecification(models.Model):
+    """
+    Physical details of a product.
+
+    OneToOneField is a ForeignKey that is also unique: at most one
+    specification per product. The reverse side, product.specification, is a
+    single object and raises DoesNotExist when there is none.
+    """
+
+    product = models.OneToOneField(Product, on_delete=models.CASCADE, related_name="specification")
+    weight_grams = models.PositiveIntegerField(null=True, blank=True)
+    dimensions = models.CharField(max_length=60, blank=True, help_text="For example 30 x 20 x 2 cm")
+    warranty_months = models.PositiveSmallIntegerField(default=12)
+
+    def __str__(self):
+        return f"Specification of {self.product}"
+
+
+class ProductSupplier(models.Model):
+    """The link between a product and one of its suppliers."""
+
+    product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name="supplier_links")
+    supplier = models.ForeignKey(Supplier, on_delete=models.CASCADE, related_name="product_links")
+    cost_price = models.DecimalField(max_digits=10, decimal_places=2)
+    lead_time_days = models.PositiveSmallIntegerField(default=7)
+
+    class Meta:
+        ordering = ["cost_price"]
+        constraints = [
+            # The same supplier can be linked to a product only once.
+            models.UniqueConstraint(fields=["product", "supplier"], name="unique_product_supplier"),
+        ]
+
+    def __str__(self):
+        return f"{self.supplier} supplies {self.product}"

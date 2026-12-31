@@ -16,7 +16,7 @@ from core.decorators import api_errors, json_body, require_fields
 from core.validation import assign_fields
 
 from .models import Category, Product
-from .serializers import category_to_dict, product_to_dict
+from .serializers import category_to_dict, product_detail_to_dict, product_to_dict
 
 CATEGORY_FIELDS = ["name", "slug", "description"]
 # "category_id" is the real database column behind the "category" ForeignKey.
@@ -84,7 +84,7 @@ def product_list(request):
         product.save()
         # Reload, so the response shows the stored value: "3.5" is now "3.50".
         product.refresh_from_db()
-        return JsonResponse(product_to_dict(product), status=201)
+        return JsonResponse(product_detail_to_dict(product), status=201)
 
     products = Product.objects.all()
     return JsonResponse({"results": [product_to_dict(p) for p in products]})
@@ -106,4 +106,4 @@ def product_detail(request, pk):
         product.save()
         product.refresh_from_db()
 
-    return JsonResponse(product_to_dict(product))
+    return JsonResponse(product_detail_to_dict(product))

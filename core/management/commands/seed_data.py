@@ -5,10 +5,12 @@ Any file in <app>/management/commands/ becomes a manage.py command with the
 same name: uv run manage.py seed_data
 """
 
+from decimal import Decimal
+
 from django.core.management.base import BaseCommand
 from django.db import transaction
 
-from catalog.models import Category, Product
+from catalog.models import Category, Product, ProductSpecification, ProductSupplier, Supplier
 from core import sample_data
 
 
@@ -40,6 +42,7 @@ class Command(BaseCommand):
         # Children before parents, because the foreign keys use PROTECT.
         Product.objects.all().delete()
         Category.objects.all().delete()
+        Supplier.objects.all().delete()
 
     def create_catalog(self):
         categories = {}
@@ -49,8 +52,14 @@ class Command(BaseCommand):
                 name=name, defaults={"description": description}
             )
 
+        suppliers = {}
+        for name, email, phone in sample_data.SUPPLIERS:
+            suppliers[name], _ = Supplier.objects.get_or_create(
+                name=name, defaults={"email": email, "phone": phone}
+            )
+
         for category, name, sku, price, stock, reorder_level in sample_data.PRODUCTS:
-            Product.objects.get_or_create(
+            product, _ = Product.objects.get_or_create(
                 sku=sku,
                 defaults={
                     "category": categories[category],
@@ -60,3 +69,24 @@ class Command(BaseCommand):
                     "reorder_level": reorder_level,
                 },
             )
+
+            for supplier, cost_share, days in sample_data.SUPPLIERS_BY_CATEGORY[category]:
+                ProductSupplier.objects.get_or_create(
+                    product=product,
+                    supplier=suppliers[supplier],
+                    defaults={
+                        "cost_price": round(Decimal(price) * Decimal(cost_share), 2),
+                        "lead_time_days": days,
+                    },
+                )
+
+            if sku in sample_data.SPECIFICATIONS:
+                weight, dimensions, warranty = sample_data.SPECIFICATIONS[sku]
+                ProductSpecification.objects.get_or_create(
+                    product=product,
+                    defaults={
+                        "weight_grams": weight,
+                        "dimensions": dimensions,
+                        "warranty_months": warranty,
+                    },
+                )
