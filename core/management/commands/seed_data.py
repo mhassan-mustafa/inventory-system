@@ -15,7 +15,8 @@ from django.utils import timezone
 
 from catalog.models import Category, Product, ProductSpecification, ProductSupplier, Supplier
 from core import sample_data
-from orders.models import Customer, Order, OrderItem
+from orders.models import Customer, Order
+from orders.services import change_status, place_order
 
 
 class Command(BaseCommand):
@@ -115,28 +116,23 @@ class Command(BaseCommand):
         for number in range(sample_data.ORDER_COUNT):
             # Oldest first, spread over about six months.
             age_in_days = (sample_data.ORDER_COUNT - number) * 4
-            order = Order.objects.create(
+            chosen = rng.sample(products, k=rng.randint(1, 4))
+            # Using the service means that stock and orders always match.
+            order = place_order(
                 customer=rng.choice(customers),
-                placed_at=now - timedelta(days=age_in_days),
-                status=self.pick_status(rng, age_in_days),
+                quantities={product.pk: rng.randint(1, 3) for product in chosen},
             )
-            # bulk_create inserts all rows with one query.
-            OrderItem.objects.bulk_create(
-                OrderItem(
-                    order=order,
-                    product=product,
-                    quantity=rng.randint(1, 3),
-                    unit_price=product.price,
-                )
-                for product in rng.sample(products, k=rng.randint(1, 4))
-            )
+            for status in self.pick_statuses(rng, age_in_days):
+                change_status(order.pk, status)
+            # update() runs one UPDATE without loading or saving the object.
+            Order.objects.filter(pk=order.pk).update(placed_at=now - timedelta(days=age_in_days))
 
-    def pick_status(self, rng, age_in_days):
-        """Old orders are finished, recent ones are still in progress."""
+    def pick_statuses(self, rng, age_in_days):
+        """Return the steps an order went through. Old orders are finished."""
         if rng.random() < 0.1:
-            return Order.Status.CANCELLED
+            return [Order.Status.CANCELLED]
         if age_in_days > 30:
-            return Order.Status.DELIVERED
+            return [Order.Status.SHIPPED, Order.Status.DELIVERED]
         if age_in_days > 12:
-            return Order.Status.SHIPPED
-        return Order.Status.PENDING
+            return [Order.Status.SHIPPED]
+        return []

@@ -18,6 +18,7 @@ from django.db import IntegrityError
 from django.db.models import ProtectedError
 from django.http import Http404, JsonResponse
 
+from .exceptions import BusinessRuleError
 from .validation import error_messages, parse_json_object
 
 
@@ -32,6 +33,8 @@ def api_errors(view):
             return _error(str(error) or "Not found.", status=404)
         except ValidationError as error:
             return JsonResponse({"errors": error_messages(error)}, status=400)
+        except BusinessRuleError as error:
+            return _error(str(error), status=409)
         except ProtectedError:
             return _error("Other records still use this one, so it cannot be deleted.", status=409)
         except IntegrityError:

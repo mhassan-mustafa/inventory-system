@@ -1,17 +1,45 @@
+from django.core.exceptions import ValidationError
 from django.http import HttpResponse, JsonResponse
+from django.shortcuts import get_object_or_404
 from django.utils.decorators import method_decorator
+from django.views.decorators.http import require_POST
 from django.views.generic.detail import BaseDetailView
 from django.views.generic.list import BaseListView
 
 from core.api_views import ApiView, JsonDetailMixin, JsonListMixin
-from core.decorators import require_fields
+from core.decorators import api_errors, require_fields
 from core.query_params import apply_ordering, get_choice, get_int
 from core.validation import assign_fields
 
 from .models import Customer, Order
 from .serializers import customer_to_dict, order_detail_to_dict, order_to_dict
+from .services import change_status, place_order
 
 CUSTOMER_FIELDS = ["name", "email", "phone", "city"]
+
+
+def is_int(value):
+    # In Python, True is also an int, so isinstance() alone is not enough.
+    return isinstance(value, int) and not isinstance(value, bool)
+
+
+def read_quantities(items):
+    """Turn [{"product_id": 3, "quantity": 2}, ...] into {3: 2, ...}."""
+    if not isinstance(items, list) or not items:
+        raise ValidationError({"items": ["Send a list with at least one item."]})
+
+    quantities = {}
+    for item in items:
+        if not isinstance(item, dict) or set(item) != {"product_id", "quantity"}:
+            raise ValidationError({"items": ["Each item needs a product_id and a quantity."]})
+        product_id, quantity = item["product_id"], item["quantity"]
+        if not is_int(product_id) or not is_int(quantity) or quantity < 1:
+            raise ValidationError(
+                {"items": ["product_id and quantity must be whole numbers, and quantity at least 1."]}
+            )
+        # The same product on two lines becomes one line.
+        quantities[product_id] = quantities.get(product_id, 0) + quantity
+    return quantities
 
 
 class CustomerListView(JsonListMixin, ApiView, BaseListView):
@@ -71,9 +99,40 @@ class OrderListView(JsonListMixin, ApiView, BaseListView):
     def serialize(self, instance):
         return order_to_dict(instance)
 
+    @method_decorator(require_fields("customer_id", "items"))
+    def post(self, request):
+        unknown = set(request.json) - {"customer_id", "items", "note"}
+        if unknown:
+            raise ValidationError({name: ["Unknown field."] for name in sorted(unknown)})
+
+        customer_id = request.json["customer_id"]
+        customer = Customer.objects.filter(pk=customer_id).first() if is_int(customer_id) else None
+        if customer is None:
+            raise ValidationError({"customer_id": ["Enter the ID of an existing customer."]})
+
+        note = request.json.get("note", "")
+        if not isinstance(note, str):
+            raise ValidationError({"note": ["Enter text."]})
+
+        # The view reads the request and builds the response. The service
+        # contains the actual work.
+        order = place_order(customer, read_quantities(request.json["items"]), note=note)
+        return JsonResponse(order_detail_to_dict(order), status=201)
+
 
 class OrderDetailView(JsonDetailMixin, ApiView, BaseDetailView):
     model = Order
 
     def serialize(self, instance):
         return order_detail_to_dict(instance)
+
+
+# Changing a status is an action with rules and side effects, not a normal
+# field update. It gets its own URL, needs no body, and is a POST because it
+# changes data.
+@require_POST
+@api_errors
+def order_change_status(request, pk, new_status):
+    get_object_or_404(Order, pk=pk)
+    order = change_status(pk, new_status)
+    return JsonResponse(order_detail_to_dict(order))

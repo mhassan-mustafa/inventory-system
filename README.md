@@ -196,3 +196,11 @@ empty database (change `DB_NAME` in `.env`) so the tables match the code.
 - **Rule of thumb:** one object → model method. Many objects → QuerySet method.
 - **Try it:** `/api/orders/?ordering=-total_amount`
 - **Exercise:** do the "Step 13" questions in [docs/orm_exercises.md](docs/orm_exercises.md).
+
+#### Step 14: Placing orders safely
+
+- **Concepts:** `transaction.atomic`, `select_for_update`, `F()` in updates, a service layer, passing extra arguments from a URL.
+- **Why:** an order touches several tables. Either everything is saved or nothing is. Two customers must never buy the same last item.
+- **Order lifecycle:** `pending → shipped → delivered`, or `pending → cancelled`.
+- **Try it:** place an order in Postman and watch the product's stock drop. Cancel it, and the stock returns.
+- **Exercise:** remove `@transaction.atomic` from `place_order`, raise an exception after the first item, and place an order. What is left in the database? (Django also refuses `select_for_update` outside a transaction, so remove that too.)
