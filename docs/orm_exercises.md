@@ -76,3 +76,23 @@ stand.suppliers.add(office_world, through_defaults={"cost_price": 20})
 ```
 
 </details>
+
+## Step 10: Filtering with Q and F
+
+1. Find products whose name contains "phone" or "speaker".
+2. Find products that are low on stock but not sold out.
+3. Find products that are **not** in the "Laptops" or "Phones" categories.
+4. Get the second page of products, 5 per page, using slicing. Look at the SQL.
+
+<details><summary>Answers</summary>
+
+```python
+from django.db.models import F, Q
+
+Product.objects.filter(Q(name__icontains="phone") | Q(name__icontains="speaker"))
+Product.objects.filter(stock_quantity__gt=0, stock_quantity__lte=F("reorder_level"))
+Product.objects.exclude(category__name__in=["Laptops", "Phones"])
+Product.objects.order_by("name", "pk")[5:10]    # LIMIT 5 OFFSET 5
+```
+
+</details>

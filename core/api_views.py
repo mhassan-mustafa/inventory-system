@@ -5,6 +5,7 @@ from django.utils.decorators import method_decorator
 from django.views import View
 
 from .decorators import api_errors, json_body
+from .pagination import paginated_response
 
 
 # as_view() creates a new instance for every request and calls dispatch(),
@@ -31,8 +32,9 @@ class JsonListMixin:
         raise NotImplementedError("Subclasses must define serialize().")
 
     def render_to_response(self, context):
-        results = [self.serialize(obj) for obj in context["object_list"]]
-        return JsonResponse({"results": results})
+        # BaseListView can paginate by itself (see its paginate_by attribute).
+        # We use our own helper so that every list has the same format.
+        return paginated_response(self.request, context["object_list"], self.serialize)
 
 
 class JsonDetailMixin:

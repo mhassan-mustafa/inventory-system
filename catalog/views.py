@@ -13,8 +13,10 @@ from django.shortcuts import get_object_or_404
 from django.views.decorators.http import require_http_methods
 
 from core.decorators import api_errors, json_body, require_fields
+from core.pagination import paginated_response
 from core.validation import assign_fields
 
+from .filters import filter_products
 from .models import Category, Product
 from .serializers import category_to_dict, product_detail_to_dict, product_to_dict
 
@@ -46,10 +48,7 @@ def category_list(request):
         category.save()
         return JsonResponse(category_to_dict(category), status=201)
 
-    categories = Category.objects.all()
-    # A dict rather than a bare list leaves room for extra keys later, such as
-    # pagination details.
-    return JsonResponse({"results": [category_to_dict(c) for c in categories]})
+    return paginated_response(request, Category.objects.all(), category_to_dict)
 
 
 @require_http_methods(["GET", "PATCH", "DELETE"])
@@ -86,8 +85,8 @@ def product_list(request):
         product.refresh_from_db()
         return JsonResponse(product_detail_to_dict(product), status=201)
 
-    products = Product.objects.all()
-    return JsonResponse({"results": [product_to_dict(p) for p in products]})
+    products = filter_products(Product.objects.all(), request.GET)
+    return paginated_response(request, products, product_to_dict)
 
 
 @require_http_methods(["GET", "PATCH", "DELETE"])

@@ -164,3 +164,10 @@ empty database (change `DB_NAME` in `.env`) so the tables match the code.
 - **Why:** most of Django's generic views end in a template. Their `Base...` parents don't, so we can reuse the data-fetching half and return JSON. DRF's generic views are built on the same idea.
 - **Which style to use:** functions are easier to read when a view is unusual. Classes pay off when many views share the same behaviour.
 - **Exercise:** rewrite the category views as classes. Which version do you prefer, and why?
+
+#### Step 10: Search, filtering, sorting and pagination
+
+- **Concepts:** chaining QuerySets, `Q` and `F` objects, `Paginator`, `order_by`, reading `request.GET`.
+- **Why:** a list endpoint must never return the whole table. The database should do the filtering, because it is far faster than Python.
+- **Try it:** `/api/products/?search=laptop&min_price=500&ordering=-price&page_size=3`
+- **Exercise:** add a `max_stock` filter to products, and update the Postman collection with it.
