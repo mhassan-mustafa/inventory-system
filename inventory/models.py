@@ -21,7 +21,9 @@ class StockMovement(models.Model):
 
     product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name="stock_movements")
     kind = models.CharField(max_length=20, choices=Kind.choices)
-    quantity = models.IntegerField(help_text="Positive when stock comes in, negative when it goes out.")
+    quantity = models.IntegerField(
+        help_text="Positive when stock comes in, negative when it goes out."
+    )
     stock_after = models.PositiveIntegerField()
     # Filled in for sales and cancellations only.
     order = models.ForeignKey(

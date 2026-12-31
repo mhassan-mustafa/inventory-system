@@ -7,8 +7,18 @@ endpoint.
 The project is built one commit at a time. Each commit introduces a few Django
 concepts, and its message explains what was added, why, and how to try it.
 
+**What you will be able to do afterwards**
+
+- Explain what happens between a request and its response.
+- Design related models and change them safely with migrations.
+- Write clear ORM queries, and spot and fix slow ones.
+- Build function-based and class-based views, and know when to use which.
+- Keep data correct when several requests arrive at the same time.
+- Understand what Django REST Framework automates, because you wrote it by hand here.
+
 **Left out on purpose:** Django REST Framework, Django admin, templates, forms,
-users, authentication and permissions. They come in later phases.
+users, authentication and permissions. They come in later phases. Context processors are not covered either, because they only work with
+templates.
 
 ## Setup
 
@@ -39,8 +49,74 @@ You need [uv](https://docs.astral.sh/uv/) and a local PostgreSQL server.
    uv run manage.py check --database default
    ```
 
+5. Create the tables, load the sample data and start the server.
+
+   ```bash
+   uv run manage.py migrate
+   uv run manage.py seed_data
+   uv run manage.py runserver
+   ```
+
+   Open <http://localhost:8000/api/products/>.
+
 `uv run` runs a command inside the project's virtual environment, so you don't
 need to activate it.
+
+## Useful commands
+
+| Command | What it does |
+|---|---|
+| `uv run manage.py seed_data` | Adds sample data. Safe to repeat. |
+| `uv run manage.py seed_data --reset` | **Deletes all business data**, then adds fresh sample data |
+| `uv run manage.py test` | Runs all tests in a separate, temporary database |
+| `uv run manage.py compare_queries` | Shows the effect of query optimization |
+| `uv run manage.py shell` | Opens Python with all models imported |
+
+## Architecture
+
+```
+config/      settings and root URLs
+core/        shared code: decorators, validation, pagination, middleware, commands
+catalog/     categories, products, suppliers
+orders/      customers, orders, sales report
+inventory/   stock history, stock report
+tests/       tests, grouped by app
+docs/        ORM exercises and the Postman collection
+```
+
+Inside an app, each file has one job:
+
+| File | Job |
+|---|---|
+| `urls.py` | Connects URLs to views |
+| `views.py` | Reads the request, calls other code, builds the response |
+| `services.py` | Operations that change several records together |
+| `models.py` | Tables, and rules about one object |
+| `querysets.py` | Named queries about many objects |
+| `serializers.py` | Turns objects into dicts for JSON |
+| `reports.py` | Queries that calculate figures |
+
+The path of a request that places an order:
+
+```
+POST /api/orders/
+  middleware          request ID, logging, CSRF check
+  config/urls.py      -> orders/urls.py
+  decorators          error handling, JSON parsing
+  OrderListView.post  checks the input
+  place_order()       locks products, creates the order, records stock changes
+  serializer          order -> dict -> JSON
+  middleware          adds the response headers
+```
+
+How the models relate:
+
+```
+Category 1---* Product 1---0..1 ProductSpecification
+Supplier *---* Product            (through ProductSupplier: cost, delivery time)
+Customer 1---* Order 1---* OrderItem *---1 Product
+Product  1---* StockMovement *---0..1 Order
+```
 
 ## API documentation (Postman)
 
@@ -233,3 +309,17 @@ empty database (change `DB_NAME` in `.env`) so the tables match the code.
 - **Why:** Django never deletes an uploaded file by itself. The signals in `catalog/signals.py` remove files that are no longer used.
 - **When to avoid signals:** for business rules. An explicit function call is easier to read, find and test.
 - **Exercise:** upload two images to one product and watch the `media/products/` folder. Then find a way to change the image that the signal does not notice.
+
+#### Step 19: Tests
+
+- **Concepts:** `SimpleTestCase`, `TestCase`, `TransactionTestCase`, the test client, `assertNumQueries`, `subTest`.
+- **Why:** tests let you change code without fear. Some bugs, such as overselling, only show up when requests run at the same time.
+- **Try it:** `uv run manage.py test`, or one file with `uv run manage.py test tests.test_orders`
+- **Also covered:** one test compares the Postman collection with the URLs in the code, and fails when an endpoint is missing from either.
+- **Exercise:** in `catalog/views.py`, change `save(update_fields=...)` to `save()`. Which test fails, and what would have happened in real life?
+
+## Where to go next
+
+1. **Django REST Framework:** rebuild the same endpoints. Serializers replace `serializers.py` and `assign_fields`, exception handling replaces `api_errors`, and viewsets replace the views. The tests and the Postman collection show whether you kept the behaviour.
+2. **Authentication and authorization:** create a custom user model before installing `django.contrib.auth`, then add login, permissions and roles.
+3. **Django admin:** needs users, so it follows authentication. Orders with inline items and a "mark as shipped" action are good first exercises.

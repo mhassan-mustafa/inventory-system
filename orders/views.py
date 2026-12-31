@@ -31,7 +31,7 @@ def read_quantities(items):
         product_id, quantity = item["product_id"], item["quantity"]
         if not is_int(product_id) or not is_int(quantity) or quantity < 1:
             raise ValidationError(
-                {"items": ["product_id and quantity must be whole numbers, and quantity at least 1."]}
+                {"items": ["product_id and quantity must be whole numbers above 0."]}
             )
         # The same product on two lines becomes one line.
         quantities[product_id] = quantities.get(product_id, 0) + quantity
