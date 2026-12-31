@@ -100,3 +100,10 @@ empty database (change `DB_NAME` in `.env`) so the tables match the code.
 - **Why:** queries only become interesting with realistic data, and everyone gets the same data set.
 - **Try it:** `uv run manage.py seed_data`. Add `--reset` to delete all business data and start again.
 - **Exercise:** work through [docs/orm_exercises.md](docs/orm_exercises.md). Later steps add more to it.
+
+#### Step 5: Read endpoints
+
+- **Concepts:** `get_object_or_404`, serializing models by hand, `<int:pk>` URL parameters.
+- **Why:** JSON has no idea what a model is, so each object must become a dict first. DRF serializers automate this later.
+- **Try it:** `GET /api/products/` and `GET /api/products/1/`. IDs may differ in your database.
+- **Exercise:** request a product that does not exist. Why is the response HTML instead of JSON? Step 7 fixes it.
