@@ -42,6 +42,22 @@ You need [uv](https://docs.astral.sh/uv/) and a local PostgreSQL server.
 `uv run` runs a command inside the project's virtual environment, so you don't
 need to activate it.
 
+## API documentation (Postman)
+
+Import `docs/api/inventory-system.postman_collection.json` into Postman
+(**Import** > choose the file). It covers every endpoint, with field
+descriptions and example responses for success and error cases.
+
+Start the server, load the sample data, and run **0. Start here > Get CSRF
+token** once. After that, every request works as it is.
+
+**Rule for the team:** a change to an endpoint, its fields or its responses
+belongs in the same commit as the matching change to the collection.
+
+> **For local use only.** There is no login yet, so anyone who can reach the
+> server can change its data. Do not deploy this project before the
+> authentication phase.
+
 ## Following the project step by step
 
 Every milestone has a Git tag, from `step-01` to `step-19`.
