@@ -56,7 +56,7 @@ class CustomerDetailView(JsonDetailMixin, ApiView, BaseDetailView):
 class OrderListView(JsonListMixin, ApiView, BaseListView):
     def get_queryset(self):
         params = self.request.GET
-        orders = Order.objects.all()
+        orders = Order.objects.with_totals()
 
         status = get_choice(params, "status", Order.Status.values)
         if status is not None:
@@ -66,7 +66,7 @@ class OrderListView(JsonListMixin, ApiView, BaseListView):
         if customer is not None:
             orders = orders.filter(customer_id=customer)
 
-        return apply_ordering(orders, params, ["placed_at"], default="-placed_at")
+        return apply_ordering(orders, params, ["placed_at", "total_amount"], default="-placed_at")
 
     def serialize(self, instance):
         return order_to_dict(instance)

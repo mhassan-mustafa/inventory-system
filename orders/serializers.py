@@ -9,6 +9,8 @@ def customer_to_dict(customer):
 
 
 def order_to_dict(order):
+    # Lists use with_totals(). For a single order we ask the model method.
+    total = order.total_amount if hasattr(order, "total_amount") else order.total()
     return {
         "id": order.id,
         "customer": {"id": order.customer.id, "name": order.customer.name},
@@ -17,7 +19,7 @@ def order_to_dict(order):
         "status_label": order.get_status_display(),
         "placed_at": order.placed_at,
         "note": order.note,
-        "total": order.total(),
+        "total": total,
     }
 
 

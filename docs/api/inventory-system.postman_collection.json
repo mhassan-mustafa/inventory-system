@@ -3798,7 +3798,7 @@
                 {
                   "key": "ordering",
                   "value": "-placed_at",
-                  "description": "`placed_at` or `-placed_at` (default).",
+                  "description": "`placed_at` or `total_amount`. Put `-` in front for descending order. Default `-placed_at`.",
                   "disabled": true
                 },
                 {
@@ -3815,7 +3815,7 @@
                 }
               ]
             },
-            "description": "Returns orders, newest first.\n\n**Query parameters** (all optional)\n\n| Name | Description |\n|---|---|\n| `status` | `pending`, `shipped`, `delivered` or `cancelled`. |\n| `customer` | Customer ID. |\n| `ordering` | `placed_at` or `-placed_at` (default). |\n| `page` | Page number, starting at 1. |\n| `page_size` | Items per page, 1 to 100. Default 10. |"
+            "description": "Returns orders, newest first.\n\n**Query parameters** (all optional)\n\n| Name | Description |\n|---|---|\n| `status` | `pending`, `shipped`, `delivered` or `cancelled`. |\n| `customer` | Customer ID. |\n| `ordering` | `placed_at` or `total_amount`. Put `-` in front for descending order. Default `-placed_at`. |\n| `page` | Page number, starting at 1. |\n| `page_size` | Items per page, 1 to 100. Default 10. |"
           },
           "response": [
             {
@@ -3850,7 +3850,45 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"count\": 40,\n  \"page\": 1,\n  \"page_size\": 2,\n  \"total_pages\": 20,\n  \"has_next\": true,\n  \"has_previous\": false,\n  \"results\": [\n    {\n      \"id\": 40,\n      \"customer\": {\n        \"id\": 5,\n        \"name\": \"Falcon Logistics\"\n      },\n      \"status\": \"pending\",\n      \"status_label\": \"Pending\",\n      \"placed_at\": \"2026-12-27T14:25:07.540Z\",\n      \"note\": \"\",\n      \"total\": \"42.00\"\n    },\n    {\n      \"id\": 39,\n      \"customer\": {\n        \"id\": 5,\n        \"name\": \"Falcon Logistics\"\n      },\n      \"status\": \"pending\",\n      \"status_label\": \"Pending\",\n      \"placed_at\": \"2026-12-23T14:25:07.540Z\",\n      \"note\": \"\",\n      \"total\": \"1475.90\"\n    }\n  ]\n}"
+              "body": "{\n  \"count\": 40,\n  \"page\": 1,\n  \"page_size\": 2,\n  \"total_pages\": 20,\n  \"has_next\": true,\n  \"has_previous\": false,\n  \"results\": [\n    {\n      \"id\": 40,\n      \"customer\": {\n        \"id\": 5,\n        \"name\": \"Falcon Logistics\"\n      },\n      \"status\": \"pending\",\n      \"status_label\": \"Pending\",\n      \"placed_at\": \"2026-12-27T14:26:39.345Z\",\n      \"note\": \"\",\n      \"total\": \"42.00\"\n    },\n    {\n      \"id\": 39,\n      \"customer\": {\n        \"id\": 5,\n        \"name\": \"Falcon Logistics\"\n      },\n      \"status\": \"pending\",\n      \"status_label\": \"Pending\",\n      \"placed_at\": \"2026-12-23T14:26:39.345Z\",\n      \"note\": \"\",\n      \"total\": \"1475.90\"\n    }\n  ]\n}"
+            },
+            {
+              "name": "200 OK: most valuable first",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/orders/?ordering=-total_amount&page_size=2",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "orders",
+                    ""
+                  ],
+                  "query": [
+                    {
+                      "key": "ordering",
+                      "value": "-total_amount"
+                    },
+                    {
+                      "key": "page_size",
+                      "value": "2"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"count\": 40,\n  \"page\": 1,\n  \"page_size\": 2,\n  \"total_pages\": 20,\n  \"has_next\": true,\n  \"has_previous\": false,\n  \"results\": [\n    {\n      \"id\": 7,\n      \"customer\": {\n        \"id\": 6,\n        \"name\": \"Grand Hotel\"\n      },\n      \"status\": \"delivered\",\n      \"status_label\": \"Delivered\",\n      \"placed_at\": \"2026-08-17T14:26:39.345Z\",\n      \"note\": \"\",\n      \"total\": \"4497.00\"\n    },\n    {\n      \"id\": 32,\n      \"customer\": {\n        \"id\": 1,\n        \"name\": \"Bright Studio\"\n      },\n      \"status\": \"delivered\",\n      \"status_label\": \"Delivered\",\n      \"placed_at\": \"2026-11-25T14:26:39.345Z\",\n      \"note\": \"\",\n      \"total\": \"4497.00\"\n    }\n  ]\n}"
             },
             {
               "name": "200 OK: filtered by status",
@@ -3888,7 +3926,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"count\": 3,\n  \"page\": 1,\n  \"page_size\": 1,\n  \"total_pages\": 3,\n  \"has_next\": true,\n  \"has_previous\": false,\n  \"results\": [\n    {\n      \"id\": 40,\n      \"customer\": {\n        \"id\": 5,\n        \"name\": \"Falcon Logistics\"\n      },\n      \"status\": \"pending\",\n      \"status_label\": \"Pending\",\n      \"placed_at\": \"2026-12-27T14:25:07.540Z\",\n      \"note\": \"\",\n      \"total\": \"42.00\"\n    }\n  ]\n}"
+              "body": "{\n  \"count\": 3,\n  \"page\": 1,\n  \"page_size\": 1,\n  \"total_pages\": 3,\n  \"has_next\": true,\n  \"has_previous\": false,\n  \"results\": [\n    {\n      \"id\": 40,\n      \"customer\": {\n        \"id\": 5,\n        \"name\": \"Falcon Logistics\"\n      },\n      \"status\": \"pending\",\n      \"status_label\": \"Pending\",\n      \"placed_at\": \"2026-12-27T14:26:39.345Z\",\n      \"note\": \"\",\n      \"total\": \"42.00\"\n    }\n  ]\n}"
             },
             {
               "name": "400 Bad Request: unknown status",
@@ -3991,7 +4029,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"id\": 40,\n  \"customer\": {\n    \"id\": 5,\n    \"name\": \"Falcon Logistics\"\n  },\n  \"status\": \"pending\",\n  \"status_label\": \"Pending\",\n  \"placed_at\": \"2026-12-27T14:25:07.540Z\",\n  \"note\": \"\",\n  \"total\": \"42.00\",\n  \"items\": [\n    {\n      \"product_id\": 22,\n      \"product_name\": \"8-Port Switch\",\n      \"sku\": \"NET-002\",\n      \"quantity\": 1,\n      \"unit_price\": \"42.00\",\n      \"line_total\": \"42.00\"\n    }\n  ]\n}"
+              "body": "{\n  \"id\": 40,\n  \"customer\": {\n    \"id\": 5,\n    \"name\": \"Falcon Logistics\"\n  },\n  \"status\": \"pending\",\n  \"status_label\": \"Pending\",\n  \"placed_at\": \"2026-12-27T14:26:39.345Z\",\n  \"note\": \"\",\n  \"total\": \"42.00\",\n  \"items\": [\n    {\n      \"product_id\": 22,\n      \"product_name\": \"8-Port Switch\",\n      \"sku\": \"NET-002\",\n      \"quantity\": 1,\n      \"unit_price\": \"42.00\",\n      \"line_total\": \"42.00\"\n    }\n  ]\n}"
             },
             {
               "name": "404 Not Found: does not exist",

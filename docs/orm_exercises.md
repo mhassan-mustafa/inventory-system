@@ -119,3 +119,22 @@ Order.objects.first().total()    # Meta.ordering puts the newest first
 ```
 
 </details>
+
+## Step 13: Custom QuerySets and annotations
+
+1. List active products that are low on stock, using the new QuerySet methods.
+2. Do the same for one category only, starting from the category.
+3. Find the three most valuable orders.
+4. Find orders worth more than 2000.
+5. Add a QuerySet method `out_of_stock()` to `ProductQuerySet`, and use it.
+
+<details><summary>Answers</summary>
+
+```python
+Product.objects.active().low_stock()
+Category.objects.get(name="Laptops").products.active().low_stock()
+Order.objects.with_totals().order_by("-total_amount")[:3]
+Order.objects.with_totals().filter(total_amount__gt=2000)    # becomes SQL HAVING
+```
+
+</details>

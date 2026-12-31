@@ -186,3 +186,13 @@ empty database (change `DB_NAME` in `.env`) so the tables match the code.
 - **Why:** rules about one object belong on the model. `order.total()` gives the same answer in a view, a command or the shell.
 - **Note:** orders are read-only for now. Creating one must also reduce stock safely, which is the topic of step 14.
 - **Exercise:** add a method `Customer.total_spent()`. Should cancelled orders count?
+
+### Advanced
+
+#### Step 13: Custom managers and QuerySets
+
+- **Concepts:** custom `QuerySet` classes, `as_manager()`, `annotate`, `Sum`, `Coalesce`.
+- **Why:** the "low stock" rule was written inside a filter function. As a QuerySet method it has a name, one definition, and works everywhere.
+- **Rule of thumb:** one object → model method. Many objects → QuerySet method.
+- **Try it:** `/api/orders/?ordering=-total_amount`
+- **Exercise:** do the "Step 13" questions in [docs/orm_exercises.md](docs/orm_exercises.md).

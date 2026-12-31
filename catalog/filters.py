@@ -1,4 +1,4 @@
-from django.db.models import F, Q
+from django.db.models import Q
 
 from core.query_params import apply_ordering, get_bool, get_decimal, get_int
 
@@ -44,8 +44,6 @@ def filter_products(products, params):
 
     low_stock = get_bool(params, "low_stock")
     if low_stock is not None:
-        # F() refers to another column of the same row.
-        condition = Q(stock_quantity__lte=F("reorder_level"))
-        products = products.filter(condition if low_stock else ~condition)  # ~ means NOT
+        products = products.low_stock() if low_stock else products.well_stocked()
 
     return apply_ordering(products, params, PRODUCT_ORDERING, default="name")

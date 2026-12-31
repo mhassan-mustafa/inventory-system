@@ -6,6 +6,8 @@ from django.utils.text import slugify
 
 from core.models import TimeStampedModel
 
+from .querysets import ProductQuerySet
+
 
 def product_image_path(product, filename):
     """
@@ -85,6 +87,10 @@ class Product(TimeStampedModel):
     is_active = models.BooleanField(default=True)
     # The database stores only the path. The file itself is on disk.
     image = models.ImageField(upload_to=product_image_path, blank=True)
+
+    # Replaces the default manager, so our methods work on Product.objects and
+    # on reverse relations such as category.products.
+    objects = ProductQuerySet.as_manager()
 
     class Meta:
         ordering = ["name"]

@@ -7,6 +7,8 @@ from django.utils import timezone
 from catalog.models import Product
 from core.models import TimeStampedModel
 
+from .querysets import OrderQuerySet
+
 
 class Customer(TimeStampedModel):
     name = models.CharField(max_length=150)
@@ -44,6 +46,8 @@ class Order(TimeStampedModel):
     # would get the moment the server started.
     placed_at = models.DateTimeField(default=timezone.now)
     note = models.CharField(max_length=255, blank=True)
+
+    objects = OrderQuerySet.as_manager()
 
     class Meta:
         ordering = ["-placed_at", "-pk"]
