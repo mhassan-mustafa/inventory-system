@@ -93,3 +93,10 @@ empty database (change `DB_NAME` in `.env`) so the tables match the code.
 
 - **Exercise:** in the shell, try to delete a category that has products. Then find the
   `CHECK` constraints in the output of `sqlmigrate`. Which one did we not write ourselves?
+
+#### Step 4: Sample data and the ORM
+
+- **Concepts:** custom management commands, `get_or_create`, `filter`, `exclude`, lookups, lazy QuerySets.
+- **Why:** queries only become interesting with realistic data, and everyone gets the same data set.
+- **Try it:** `uv run manage.py seed_data`. Add `--reset` to delete all business data and start again.
+- **Exercise:** work through [docs/orm_exercises.md](docs/orm_exercises.md). Later steps add more to it.
