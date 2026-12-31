@@ -36,6 +36,7 @@ ALLOWED_HOSTS = [
 # messages. They all exist to support logged-in users, which this project
 # leaves for a later phase, so they are not installed.
 INSTALLED_APPS = [
+    "django.contrib.staticfiles",
     "core",
     "catalog",
 ]
@@ -87,3 +88,17 @@ LANGUAGE_CODE = "en-us"
 TIME_ZONE = "UTC"
 USE_I18N = True
 USE_TZ = True
+
+
+# --- Static and media files -------------------------------------------------
+
+# Static files are part of the source code (icons, CSS). Django finds them in
+# the static/ folder of each app. For production, collectstatic copies them
+# all to STATIC_ROOT, and a web server such as Nginx serves them.
+STATIC_URL = "/static/"
+STATIC_ROOT = BASE_DIR / "staticfiles"
+
+# Media files are uploaded while the app runs. They are stored on this
+# machine's disk (Django's default FileSystemStorage) and are not in Git.
+MEDIA_URL = "/media/"
+MEDIA_ROOT = Path(os.environ.get("MEDIA_ROOT", BASE_DIR / "media"))

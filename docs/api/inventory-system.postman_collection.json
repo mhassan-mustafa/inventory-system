@@ -1142,7 +1142,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"count\": 24,\n  \"page\": 1,\n  \"page_size\": 2,\n  \"total_pages\": 12,\n  \"has_next\": true,\n  \"has_previous\": false,\n  \"results\": [\n    {\n      \"id\": 22,\n      \"name\": \"8-Port Switch\",\n      \"sku\": \"NET-002\",\n      \"category\": {\n        \"id\": 6,\n        \"name\": \"Networking\"\n      },\n      \"description\": \"\",\n      \"price\": \"42.00\",\n      \"stock_quantity\": 85,\n      \"reorder_level\": 10,\n      \"is_low_stock\": false,\n      \"is_active\": true,\n      \"created_at\": \"2026-01-15T09:30:00Z\",\n      \"updated_at\": \"2026-01-15T09:30:00Z\"\n    },\n    {\n      \"id\": 16,\n      \"name\": \"Aluminium Laptop Stand\",\n      \"sku\": \"ACC-004\",\n      \"category\": {\n        \"id\": 4,\n        \"name\": \"Accessories\"\n      },\n      \"description\": \"\",\n      \"price\": \"45.00\",\n      \"stock_quantity\": 90,\n      \"reorder_level\": 15,\n      \"is_low_stock\": false,\n      \"is_active\": true,\n      \"created_at\": \"2026-01-15T09:30:00Z\",\n      \"updated_at\": \"2026-01-15T09:30:00Z\"\n    }\n  ]\n}"
+              "body": "{\n  \"count\": 24,\n  \"page\": 1,\n  \"page_size\": 2,\n  \"total_pages\": 12,\n  \"has_next\": true,\n  \"has_previous\": false,\n  \"results\": [\n    {\n      \"id\": 22,\n      \"name\": \"8-Port Switch\",\n      \"sku\": \"NET-002\",\n      \"category\": {\n        \"id\": 6,\n        \"name\": \"Networking\"\n      },\n      \"description\": \"\",\n      \"price\": \"42.00\",\n      \"stock_quantity\": 85,\n      \"reorder_level\": 10,\n      \"is_low_stock\": false,\n      \"is_active\": true,\n      \"image_url\": \"/static/core/no-image.svg\",\n      \"created_at\": \"2026-01-15T09:30:00Z\",\n      \"updated_at\": \"2026-01-15T09:30:00Z\"\n    },\n    {\n      \"id\": 16,\n      \"name\": \"Aluminium Laptop Stand\",\n      \"sku\": \"ACC-004\",\n      \"category\": {\n        \"id\": 4,\n        \"name\": \"Accessories\"\n      },\n      \"description\": \"\",\n      \"price\": \"45.00\",\n      \"stock_quantity\": 90,\n      \"reorder_level\": 15,\n      \"is_low_stock\": false,\n      \"is_active\": true,\n      \"image_url\": \"/static/core/no-image.svg\",\n      \"created_at\": \"2026-01-15T09:30:00Z\",\n      \"updated_at\": \"2026-01-15T09:30:00Z\"\n    }\n  ]\n}"
             },
             {
               "name": "200 OK: search, filter and sort",
@@ -1188,7 +1188,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"count\": 2,\n  \"page\": 1,\n  \"page_size\": 2,\n  \"total_pages\": 1,\n  \"has_next\": false,\n  \"has_previous\": false,\n  \"results\": [\n    {\n      \"id\": 4,\n      \"name\": \"Gaming Laptop 17\",\n      \"sku\": \"LAP-004\",\n      \"category\": {\n        \"id\": 1,\n        \"name\": \"Laptops\"\n      },\n      \"description\": \"\",\n      \"price\": \"1899.00\",\n      \"stock_quantity\": 3,\n      \"reorder_level\": 5,\n      \"is_low_stock\": true,\n      \"is_active\": true,\n      \"created_at\": \"2026-01-15T09:30:00Z\",\n      \"updated_at\": \"2026-01-15T09:30:00Z\"\n    },\n    {\n      \"id\": 3,\n      \"name\": \"Student Laptop 14\",\n      \"sku\": \"LAP-003\",\n      \"category\": {\n        \"id\": 1,\n        \"name\": \"Laptops\"\n      },\n      \"description\": \"\",\n      \"price\": \"549.00\",\n      \"stock_quantity\": 90,\n      \"reorder_level\": 10,\n      \"is_low_stock\": false,\n      \"is_active\": true,\n      \"created_at\": \"2026-01-15T09:30:00Z\",\n      \"updated_at\": \"2026-01-15T09:30:00Z\"\n    }\n  ]\n}"
+              "body": "{\n  \"count\": 2,\n  \"page\": 1,\n  \"page_size\": 2,\n  \"total_pages\": 1,\n  \"has_next\": false,\n  \"has_previous\": false,\n  \"results\": [\n    {\n      \"id\": 4,\n      \"name\": \"Gaming Laptop 17\",\n      \"sku\": \"LAP-004\",\n      \"category\": {\n        \"id\": 1,\n        \"name\": \"Laptops\"\n      },\n      \"description\": \"\",\n      \"price\": \"1899.00\",\n      \"stock_quantity\": 3,\n      \"reorder_level\": 5,\n      \"is_low_stock\": true,\n      \"is_active\": true,\n      \"image_url\": \"/static/core/no-image.svg\",\n      \"created_at\": \"2026-01-15T09:30:00Z\",\n      \"updated_at\": \"2026-01-15T09:30:00Z\"\n    },\n    {\n      \"id\": 3,\n      \"name\": \"Student Laptop 14\",\n      \"sku\": \"LAP-003\",\n      \"category\": {\n        \"id\": 1,\n        \"name\": \"Laptops\"\n      },\n      \"description\": \"\",\n      \"price\": \"549.00\",\n      \"stock_quantity\": 90,\n      \"reorder_level\": 10,\n      \"is_low_stock\": false,\n      \"is_active\": true,\n      \"image_url\": \"/static/core/no-image.svg\",\n      \"created_at\": \"2026-01-15T09:30:00Z\",\n      \"updated_at\": \"2026-01-15T09:30:00Z\"\n    }\n  ]\n}"
             },
             {
               "name": "400 Bad Request: invalid parameters",
@@ -1361,7 +1361,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"id\": 25,\n  \"name\": \"Laser Printer\",\n  \"sku\": \"PRI-001\",\n  \"category\": {\n    \"id\": 4,\n    \"name\": \"Accessories\"\n  },\n  \"description\": \"Black and white laser printer.\",\n  \"price\": \"199.00\",\n  \"stock_quantity\": 20,\n  \"reorder_level\": 5,\n  \"is_low_stock\": false,\n  \"is_active\": true,\n  \"created_at\": \"2026-01-15T09:30:00Z\",\n  \"updated_at\": \"2026-01-15T09:30:00Z\",\n  \"specification\": null,\n  \"suppliers\": []\n}"
+              "body": "{\n  \"id\": 25,\n  \"name\": \"Laser Printer\",\n  \"sku\": \"PRI-001\",\n  \"category\": {\n    \"id\": 4,\n    \"name\": \"Accessories\"\n  },\n  \"description\": \"Black and white laser printer.\",\n  \"price\": \"199.00\",\n  \"stock_quantity\": 20,\n  \"reorder_level\": 5,\n  \"is_low_stock\": false,\n  \"is_active\": true,\n  \"image_url\": \"/static/core/no-image.svg\",\n  \"created_at\": \"2026-01-15T09:30:00Z\",\n  \"updated_at\": \"2026-01-15T09:30:00Z\",\n  \"specification\": null,\n  \"suppliers\": []\n}"
             },
             {
               "name": "400 Bad Request: required fields missing",
@@ -1566,7 +1566,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"id\": 22,\n  \"name\": \"8-Port Switch\",\n  \"sku\": \"NET-002\",\n  \"category\": {\n    \"id\": 6,\n    \"name\": \"Networking\"\n  },\n  \"description\": \"\",\n  \"price\": \"42.00\",\n  \"stock_quantity\": 85,\n  \"reorder_level\": 10,\n  \"is_low_stock\": false,\n  \"is_active\": true,\n  \"created_at\": \"2026-01-15T09:30:00Z\",\n  \"updated_at\": \"2026-01-15T09:30:00Z\",\n  \"specification\": null,\n  \"suppliers\": [\n    {\n      \"id\": 1,\n      \"name\": \"Northwind Electronics\",\n      \"cost_price\": \"26.04\",\n      \"lead_time_days\": 9\n    },\n    {\n      \"id\": 4,\n      \"name\": \"CableCo\",\n      \"cost_price\": \"27.30\",\n      \"lead_time_days\": 6\n    }\n  ]\n}"
+              "body": "{\n  \"id\": 22,\n  \"name\": \"8-Port Switch\",\n  \"sku\": \"NET-002\",\n  \"category\": {\n    \"id\": 6,\n    \"name\": \"Networking\"\n  },\n  \"description\": \"\",\n  \"price\": \"42.00\",\n  \"stock_quantity\": 85,\n  \"reorder_level\": 10,\n  \"is_low_stock\": false,\n  \"is_active\": true,\n  \"image_url\": \"/static/core/no-image.svg\",\n  \"created_at\": \"2026-01-15T09:30:00Z\",\n  \"updated_at\": \"2026-01-15T09:30:00Z\",\n  \"specification\": null,\n  \"suppliers\": [\n    {\n      \"id\": 1,\n      \"name\": \"Northwind Electronics\",\n      \"cost_price\": \"26.04\",\n      \"lead_time_days\": 9\n    },\n    {\n      \"id\": 4,\n      \"name\": \"CableCo\",\n      \"cost_price\": \"27.30\",\n      \"lead_time_days\": 6\n    }\n  ]\n}"
             },
             {
               "name": "200 OK: with specification",
@@ -1595,7 +1595,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"id\": 1,\n  \"name\": \"UltraBook 13\",\n  \"sku\": \"LAP-001\",\n  \"category\": {\n    \"id\": 1,\n    \"name\": \"Laptops\"\n  },\n  \"description\": \"\",\n  \"price\": \"1199.00\",\n  \"stock_quantity\": 80,\n  \"reorder_level\": 5,\n  \"is_low_stock\": false,\n  \"is_active\": true,\n  \"created_at\": \"2026-01-15T09:30:00Z\",\n  \"updated_at\": \"2026-01-15T09:30:00Z\",\n  \"specification\": {\n    \"weight_grams\": 1190,\n    \"dimensions\": \"30 x 21 x 1.5 cm\",\n    \"warranty_months\": 24\n  },\n  \"suppliers\": [\n    {\n      \"id\": 1,\n      \"name\": \"Northwind Electronics\",\n      \"cost_price\": \"839.30\",\n      \"lead_time_days\": 14\n    },\n    {\n      \"id\": 2,\n      \"name\": \"Global Gadgets\",\n      \"cost_price\": \"887.26\",\n      \"lead_time_days\": 7\n    }\n  ]\n}"
+              "body": "{\n  \"id\": 1,\n  \"name\": \"UltraBook 13\",\n  \"sku\": \"LAP-001\",\n  \"category\": {\n    \"id\": 1,\n    \"name\": \"Laptops\"\n  },\n  \"description\": \"\",\n  \"price\": \"1199.00\",\n  \"stock_quantity\": 80,\n  \"reorder_level\": 5,\n  \"is_low_stock\": false,\n  \"is_active\": true,\n  \"image_url\": \"/static/core/no-image.svg\",\n  \"created_at\": \"2026-01-15T09:30:00Z\",\n  \"updated_at\": \"2026-01-15T09:30:00Z\",\n  \"specification\": {\n    \"weight_grams\": 1190,\n    \"dimensions\": \"30 x 21 x 1.5 cm\",\n    \"warranty_months\": 24\n  },\n  \"suppliers\": [\n    {\n      \"id\": 1,\n      \"name\": \"Northwind Electronics\",\n      \"cost_price\": \"839.30\",\n      \"lead_time_days\": 14\n    },\n    {\n      \"id\": 2,\n      \"name\": \"Global Gadgets\",\n      \"cost_price\": \"887.26\",\n      \"lead_time_days\": 7\n    }\n  ]\n}"
             },
             {
               "name": "404 Not Found: does not exist",
@@ -1725,7 +1725,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"id\": 25,\n  \"name\": \"Laser Printer\",\n  \"sku\": \"PRI-001\",\n  \"category\": {\n    \"id\": 4,\n    \"name\": \"Accessories\"\n  },\n  \"description\": \"Black and white laser printer.\",\n  \"price\": \"189.00\",\n  \"stock_quantity\": 20,\n  \"reorder_level\": 8,\n  \"is_low_stock\": false,\n  \"is_active\": true,\n  \"created_at\": \"2026-01-15T09:30:00Z\",\n  \"updated_at\": \"2026-01-15T09:30:00Z\",\n  \"specification\": null,\n  \"suppliers\": []\n}"
+              "body": "{\n  \"id\": 25,\n  \"name\": \"Laser Printer\",\n  \"sku\": \"PRI-001\",\n  \"category\": {\n    \"id\": 4,\n    \"name\": \"Accessories\"\n  },\n  \"description\": \"Black and white laser printer.\",\n  \"price\": \"189.00\",\n  \"stock_quantity\": 20,\n  \"reorder_level\": 8,\n  \"is_low_stock\": false,\n  \"is_active\": true,\n  \"image_url\": \"/static/core/no-image.svg\",\n  \"created_at\": \"2026-01-15T09:30:00Z\",\n  \"updated_at\": \"2026-01-15T09:30:00Z\",\n  \"specification\": null,\n  \"suppliers\": []\n}"
             },
             {
               "name": "400 Bad Request: invalid price",
@@ -1832,6 +1832,355 @@
                 "exec": [
                   "pm.test(\"Status code is 200\", function () {",
                   "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Upload product image",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-CSRFToken",
+                "value": "{{csrf_token}}",
+                "description": "Required for every POST, PATCH and DELETE."
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "image",
+                  "type": "file",
+                  "src": [],
+                  "description": "Required. JPEG, PNG or WebP, up to 2 MB."
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/products/{{new_product_id}}/image/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "products",
+                "{{new_product_id}}",
+                "image",
+                ""
+              ]
+            },
+            "description": "Uploads or replaces the image. Send the file as form data in the field `image` (JPEG, PNG or WebP, up to 2 MB). Choose a file in the Body tab first. Do not set a Content-Type header, because Postman adds it.\n\nWithout a file the response is 400, which is what the saved test expects when the whole collection runs unattended."
+          },
+          "response": [
+            {
+              "name": "400 Bad Request: no file sent",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-CSRFToken",
+                    "value": "{{csrf_token}}",
+                    "description": "Required for every POST, PATCH and DELETE."
+                  }
+                ],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "image",
+                      "type": "file",
+                      "src": [],
+                      "description": ""
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{base_url}}/products/{{new_product_id}}/image/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "products",
+                    "{{new_product_id}}",
+                    "image",
+                    ""
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"errors\": {\n    \"image\": [\n      \"Send a file in the form field 'image'.\"\n    ]\n  }\n}"
+            },
+            {
+              "name": "200 OK: uploaded",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-CSRFToken",
+                    "value": "{{csrf_token}}",
+                    "description": "Required for every POST, PATCH and DELETE."
+                  }
+                ],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "image",
+                      "type": "file",
+                      "src": [],
+                      "description": ""
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{base_url}}/products/{{new_product_id}}/image/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "products",
+                    "{{new_product_id}}",
+                    "image",
+                    ""
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": 25,\n  \"name\": \"Laser Printer\",\n  \"sku\": \"PRI-001\",\n  \"category\": {\n    \"id\": 4,\n    \"name\": \"Accessories\"\n  },\n  \"description\": \"Black and white laser printer.\",\n  \"price\": \"189.00\",\n  \"stock_quantity\": 20,\n  \"reorder_level\": 8,\n  \"is_low_stock\": false,\n  \"is_active\": true,\n  \"image_url\": \"/media/products/5f2b1c9e8d7a4f60b3c2d1e0f9a8b7c6.png\",\n  \"created_at\": \"2026-01-15T09:30:00Z\",\n  \"updated_at\": \"2026-01-15T09:30:00Z\",\n  \"specification\": null,\n  \"suppliers\": []\n}"
+            },
+            {
+              "name": "400 Bad Request: not an image",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-CSRFToken",
+                    "value": "{{csrf_token}}",
+                    "description": "Required for every POST, PATCH and DELETE."
+                  }
+                ],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "image",
+                      "type": "file",
+                      "src": [],
+                      "description": ""
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{base_url}}/products/{{new_product_id}}/image/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "products",
+                    "{{new_product_id}}",
+                    "image",
+                    ""
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"errors\": {\n    \"image\": [\n      \"Upload a valid JPEG, PNG or WebP image.\"\n    ]\n  }\n}"
+            },
+            {
+              "name": "404 Not Found: does not exist",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-CSRFToken",
+                    "value": "{{csrf_token}}",
+                    "description": "Required for every POST, PATCH and DELETE."
+                  }
+                ],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "image",
+                      "type": "file",
+                      "src": [],
+                      "description": ""
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{base_url}}/products/999999/image/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "products",
+                    "999999",
+                    "image",
+                    ""
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"errors\": {\n    \"non_field_errors\": [\n      \"No Product matches the given query.\"\n    ]\n  }\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// 400 = no file chosen, 200 = image uploaded",
+                  "pm.test(\"Status code is 200 or 400\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 400]);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Delete product image",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-CSRFToken",
+                "value": "{{csrf_token}}",
+                "description": "Required for every POST, PATCH and DELETE."
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/products/{{new_product_id}}/image/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "products",
+                "{{new_product_id}}",
+                "image",
+                ""
+              ]
+            },
+            "description": "Removes the image. The product then shows the placeholder again. Succeeds even if there was no image."
+          },
+          "response": [
+            {
+              "name": "204 No Content: deleted",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "X-CSRFToken",
+                    "value": "{{csrf_token}}",
+                    "description": "Required for every POST, PATCH and DELETE."
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/products/{{new_product_id}}/image/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "products",
+                    "{{new_product_id}}",
+                    "image",
+                    ""
+                  ]
+                }
+              },
+              "status": "No Content",
+              "code": 204,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "cookie": [],
+              "body": ""
+            },
+            {
+              "name": "404 Not Found: does not exist",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "X-CSRFToken",
+                    "value": "{{csrf_token}}",
+                    "description": "Required for every POST, PATCH and DELETE."
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/products/999999/image/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "products",
+                    "999999",
+                    "image",
+                    ""
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"errors\": {\n    \"non_field_errors\": [\n      \"No Product matches the given query.\"\n    ]\n  }\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 204\", function () {",
+                  "    pm.response.to.have.status(204);",
                   "});"
                 ]
               }

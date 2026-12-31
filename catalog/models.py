@@ -1,7 +1,21 @@
+import uuid
+from pathlib import Path
+
 from django.db import models
 from django.utils.text import slugify
 
 from core.models import TimeStampedModel
+
+
+def product_image_path(product, filename):
+    """
+    Decide where an uploaded image is stored, relative to MEDIA_ROOT.
+
+    The client chose the original filename, so it is not trusted. A random
+    name also prevents two uploads called "photo.jpg" from clashing.
+    """
+    extension = Path(filename).suffix.lower()
+    return f"products/{uuid.uuid4().hex}{extension}"
 
 
 class Category(TimeStampedModel):
@@ -69,6 +83,8 @@ class Product(TimeStampedModel):
         default=10, help_text="Stock at or below this number counts as low."
     )
     is_active = models.BooleanField(default=True)
+    # The database stores only the path. The file itself is on disk.
+    image = models.ImageField(upload_to=product_image_path, blank=True)
 
     class Meta:
         ordering = ["name"]

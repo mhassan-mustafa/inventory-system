@@ -5,6 +5,8 @@ JsonResponse already knows how to encode dates and Decimals. A Decimal becomes
 a string ("9.90"), so no precision is lost on the way to the client.
 """
 
+from django.templatetags.static import static
+
 
 def category_to_dict(category):
     return {
@@ -37,6 +39,8 @@ def product_to_dict(product):
         "reorder_level": product.reorder_level,
         "is_low_stock": product.is_low_stock,
         "is_active": product.is_active,
+        # An uploaded image (media file) or our placeholder (static file).
+        "image_url": product.image.url if product.image else static("core/no-image.svg"),
         "created_at": product.created_at,
         "updated_at": product.updated_at,
     }

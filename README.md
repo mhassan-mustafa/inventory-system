@@ -171,3 +171,11 @@ empty database (change `DB_NAME` in `.env`) so the tables match the code.
 - **Why:** a list endpoint must never return the whole table. The database should do the filtering, because it is far faster than Python.
 - **Try it:** `/api/products/?search=laptop&min_price=500&ordering=-price&page_size=3`
 - **Exercise:** add a `max_stock` filter to products, and update the Postman collection with it.
+
+#### Step 11: Image uploads and static files
+
+- **Concepts:** `ImageField`, `request.FILES`, `MEDIA_ROOT` and `MEDIA_URL`, `STATIC_URL`, `static()`, `collectstatic`.
+- **Why:** static files belong to the code. Media files belong to the users. Mixing them up leads to lost uploads or messy repositories.
+- **Storage:** files go to the local `media/` folder. Django's storage system is replaceable, so moving to cloud storage later needs a settings change, not new views.
+- **Try it:** in Postman, open "Upload product image", choose a file and send it. Then open the `image_url` in the browser.
+- **Exercise:** rename a text file to `photo.png` and upload it. Which line rejects it?

@@ -17,6 +17,7 @@ from core.pagination import paginated_response
 from core.validation import assign_fields
 
 from .filters import filter_products
+from .images import validate_image
 from .models import Category, Product
 from .serializers import category_to_dict, product_detail_to_dict, product_to_dict
 
@@ -105,4 +106,24 @@ def product_detail(request, pk):
         product.save()
         product.refresh_from_db()
 
+    return JsonResponse(product_detail_to_dict(product))
+
+
+# No json_body here: files are sent as multipart/form-data, not as JSON.
+# Django parses that format for us and puts the files in request.FILES. It does
+# so for POST only, which is why replacing an image is also a POST.
+@require_http_methods(["POST", "DELETE"])
+@api_errors
+def product_image(request, pk):
+    product = get_object_or_404(Product, pk=pk)
+
+    if request.method == "DELETE":
+        product.image.delete()  # deletes the file and saves the product
+        return HttpResponse(status=204)
+
+    upload = request.FILES.get("image")
+    validate_image(upload)
+    # The old file stays on disk when an image is replaced. Step 18 fixes that.
+    product.image = upload
+    product.save()  # writes the file to MEDIA_ROOT, then the path to the database
     return JsonResponse(product_detail_to_dict(product))
