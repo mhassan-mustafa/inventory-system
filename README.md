@@ -226,3 +226,10 @@ empty database (change `DB_NAME` in `.env`) so the tables match the code.
 - **Why:** some work applies to every request. Decorators are for some views, middleware is for all of them.
 - **Try it:** call any endpoint, then look at the `X-Request-ID` and `X-Query-Count` headers and at the server's log.
 - **Exercise:** write a middleware that answers 503 to everything while a `MAINTENANCE_MODE` setting is on.
+
+#### Step 18: Signals
+
+- **Concepts:** `pre_save`, `post_save`, `post_delete`, `@receiver`, `AppConfig.ready()`, `transaction.on_commit`.
+- **Why:** Django never deletes an uploaded file by itself. The signals in `catalog/signals.py` remove files that are no longer used.
+- **When to avoid signals:** for business rules. An explicit function call is easier to read, find and test.
+- **Exercise:** upload two images to one product and watch the `media/products/` folder. Then find a way to change the image that the signal does not notice.

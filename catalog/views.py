@@ -123,13 +123,12 @@ def product_image(request, pk):
     product = get_object_or_404(Product, pk=pk)
 
     if request.method == "DELETE":
-        product.image.delete(save=False)  # deletes the file on disk
+        product.image = ""  # the signal in signals.py deletes the file
         product.save(update_fields=["image", "updated_at"])
         return HttpResponse(status=204)
 
     upload = request.FILES.get("image")
     validate_image(upload)
-    # The old file stays on disk when an image is replaced. Step 18 fixes that.
     product.image = upload
     # Writes the file to MEDIA_ROOT, then its path to the database.
     product.save(update_fields=["image", "updated_at"])
