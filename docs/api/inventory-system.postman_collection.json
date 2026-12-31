@@ -3898,7 +3898,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"count\": 40,\n  \"page\": 1,\n  \"page_size\": 2,\n  \"total_pages\": 20,\n  \"has_next\": true,\n  \"has_previous\": false,\n  \"results\": [\n    {\n      \"id\": 40,\n      \"customer\": {\n        \"id\": 4,\n        \"name\": \"Evergreen Cafe\"\n      },\n      \"status\": \"pending\",\n      \"status_label\": \"Pending\",\n      \"placed_at\": \"2026-12-27T14:28:09.274Z\",\n      \"note\": \"\",\n      \"total\": \"1647.00\"\n    },\n    {\n      \"id\": 39,\n      \"customer\": {\n        \"id\": 8,\n        \"name\": \"Iqra Bookstore\"\n      },\n      \"status\": \"pending\",\n      \"status_label\": \"Pending\",\n      \"placed_at\": \"2026-12-23T14:28:09.274Z\",\n      \"note\": \"\",\n      \"total\": \"3597.00\"\n    }\n  ]\n}"
+              "body": "{\n  \"count\": 40,\n  \"page\": 1,\n  \"page_size\": 2,\n  \"total_pages\": 20,\n  \"has_next\": true,\n  \"has_previous\": false,\n  \"results\": [\n    {\n      \"id\": 40,\n      \"customer\": {\n        \"id\": 4,\n        \"name\": \"Evergreen Cafe\"\n      },\n      \"status\": \"pending\",\n      \"status_label\": \"Pending\",\n      \"placed_at\": \"2026-12-27T14:29:07.677Z\",\n      \"note\": \"\",\n      \"total\": \"1647.00\"\n    },\n    {\n      \"id\": 39,\n      \"customer\": {\n        \"id\": 8,\n        \"name\": \"Iqra Bookstore\"\n      },\n      \"status\": \"pending\",\n      \"status_label\": \"Pending\",\n      \"placed_at\": \"2026-12-23T14:29:07.677Z\",\n      \"note\": \"\",\n      \"total\": \"3597.00\"\n    }\n  ]\n}"
             },
             {
               "name": "200 OK: most valuable first",
@@ -3936,7 +3936,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"count\": 40,\n  \"page\": 1,\n  \"page_size\": 2,\n  \"total_pages\": 20,\n  \"has_next\": true,\n  \"has_previous\": false,\n  \"results\": [\n    {\n      \"id\": 34,\n      \"customer\": {\n        \"id\": 8,\n        \"name\": \"Iqra Bookstore\"\n      },\n      \"status\": \"shipped\",\n      \"status_label\": \"Shipped\",\n      \"placed_at\": \"2026-12-03T14:28:09.274Z\",\n      \"note\": \"\",\n      \"total\": \"4497.00\"\n    },\n    {\n      \"id\": 18,\n      \"customer\": {\n        \"id\": 2,\n        \"name\": \"Cedar Clinic\"\n      },\n      \"status\": \"delivered\",\n      \"status_label\": \"Delivered\",\n      \"placed_at\": \"2026-09-30T14:28:09.274Z\",\n      \"note\": \"\",\n      \"total\": \"4102.70\"\n    }\n  ]\n}"
+              "body": "{\n  \"count\": 40,\n  \"page\": 1,\n  \"page_size\": 2,\n  \"total_pages\": 20,\n  \"has_next\": true,\n  \"has_previous\": false,\n  \"results\": [\n    {\n      \"id\": 34,\n      \"customer\": {\n        \"id\": 8,\n        \"name\": \"Iqra Bookstore\"\n      },\n      \"status\": \"shipped\",\n      \"status_label\": \"Shipped\",\n      \"placed_at\": \"2026-12-03T14:29:07.677Z\",\n      \"note\": \"\",\n      \"total\": \"4497.00\"\n    },\n    {\n      \"id\": 18,\n      \"customer\": {\n        \"id\": 2,\n        \"name\": \"Cedar Clinic\"\n      },\n      \"status\": \"delivered\",\n      \"status_label\": \"Delivered\",\n      \"placed_at\": \"2026-09-30T14:29:07.677Z\",\n      \"note\": \"\",\n      \"total\": \"4102.70\"\n    }\n  ]\n}"
             },
             {
               "name": "200 OK: filtered by status",
@@ -3974,7 +3974,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"count\": 3,\n  \"page\": 1,\n  \"page_size\": 1,\n  \"total_pages\": 3,\n  \"has_next\": true,\n  \"has_previous\": false,\n  \"results\": [\n    {\n      \"id\": 40,\n      \"customer\": {\n        \"id\": 4,\n        \"name\": \"Evergreen Cafe\"\n      },\n      \"status\": \"pending\",\n      \"status_label\": \"Pending\",\n      \"placed_at\": \"2026-12-27T14:28:09.274Z\",\n      \"note\": \"\",\n      \"total\": \"1647.00\"\n    }\n  ]\n}"
+              "body": "{\n  \"count\": 3,\n  \"page\": 1,\n  \"page_size\": 1,\n  \"total_pages\": 3,\n  \"has_next\": true,\n  \"has_previous\": false,\n  \"results\": [\n    {\n      \"id\": 40,\n      \"customer\": {\n        \"id\": 4,\n        \"name\": \"Evergreen Cafe\"\n      },\n      \"status\": \"pending\",\n      \"status_label\": \"Pending\",\n      \"placed_at\": \"2026-12-27T14:29:07.677Z\",\n      \"note\": \"\",\n      \"total\": \"1647.00\"\n    }\n  ]\n}"
             },
             {
               "name": "400 Bad Request: unknown status",
@@ -4077,7 +4077,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"id\": 40,\n  \"customer\": {\n    \"id\": 4,\n    \"name\": \"Evergreen Cafe\"\n  },\n  \"status\": \"pending\",\n  \"status_label\": \"Pending\",\n  \"placed_at\": \"2026-12-27T14:28:09.274Z\",\n  \"note\": \"\",\n  \"total\": \"1647.00\",\n  \"items\": [\n    {\n      \"product_id\": 3,\n      \"product_name\": \"Student Laptop 14\",\n      \"sku\": \"LAP-003\",\n      \"quantity\": 3,\n      \"unit_price\": \"549.00\",\n      \"line_total\": \"1647.00\"\n    }\n  ]\n}"
+              "body": "{\n  \"id\": 40,\n  \"customer\": {\n    \"id\": 4,\n    \"name\": \"Evergreen Cafe\"\n  },\n  \"status\": \"pending\",\n  \"status_label\": \"Pending\",\n  \"placed_at\": \"2026-12-27T14:29:07.677Z\",\n  \"note\": \"\",\n  \"total\": \"1647.00\",\n  \"items\": [\n    {\n      \"product_id\": 3,\n      \"product_name\": \"Student Laptop 14\",\n      \"sku\": \"LAP-003\",\n      \"quantity\": 3,\n      \"unit_price\": \"549.00\",\n      \"line_total\": \"1647.00\"\n    }\n  ]\n}"
             },
             {
               "name": "404 Not Found: does not exist",
@@ -5011,7 +5011,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"count\": 6,\n  \"page\": 1,\n  \"page_size\": 2,\n  \"total_pages\": 3,\n  \"has_next\": true,\n  \"has_previous\": false,\n  \"results\": [\n    {\n      \"id\": 126,\n      \"product\": {\n        \"id\": 1,\n        \"name\": \"UltraBook 13\",\n        \"sku\": \"LAP-001\"\n      },\n      \"kind\": \"sale\",\n      \"quantity\": -3,\n      \"stock_after\": 70,\n      \"order_id\": 39,\n      \"note\": \"\",\n      \"created_at\": \"2026-12-23T14:28:09.274Z\"\n    },\n    {\n      \"id\": 62,\n      \"product\": {\n        \"id\": 1,\n        \"name\": \"UltraBook 13\",\n        \"sku\": \"LAP-001\"\n      },\n      \"kind\": \"sale\",\n      \"quantity\": -3,\n      \"stock_after\": 73,\n      \"order_id\": 18,\n      \"note\": \"\",\n      \"created_at\": \"2026-09-30T14:28:09.274Z\"\n    }\n  ]\n}"
+              "body": "{\n  \"count\": 6,\n  \"page\": 1,\n  \"page_size\": 2,\n  \"total_pages\": 3,\n  \"has_next\": true,\n  \"has_previous\": false,\n  \"results\": [\n    {\n      \"id\": 126,\n      \"product\": {\n        \"id\": 1,\n        \"name\": \"UltraBook 13\",\n        \"sku\": \"LAP-001\"\n      },\n      \"kind\": \"sale\",\n      \"quantity\": -3,\n      \"stock_after\": 70,\n      \"order_id\": 39,\n      \"note\": \"\",\n      \"created_at\": \"2026-12-23T14:29:07.677Z\"\n    },\n    {\n      \"id\": 62,\n      \"product\": {\n        \"id\": 1,\n        \"name\": \"UltraBook 13\",\n        \"sku\": \"LAP-001\"\n      },\n      \"kind\": \"sale\",\n      \"quantity\": -3,\n      \"stock_after\": 73,\n      \"order_id\": 18,\n      \"note\": \"\",\n      \"created_at\": \"2026-09-30T14:29:07.677Z\"\n    }\n  ]\n}"
             },
             {
               "name": "400 Bad Request: unknown kind",

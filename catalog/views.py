@@ -104,7 +104,10 @@ def product_detail(request, pk):
     if request.method == "PATCH":
         assign_fields(product, request.json, PRODUCT_FIELDS)
         product.full_clean()
-        product.save()
+        # Write only the columns that were sent. A plain save() writes all of
+        # them, including the stock_quantity we read a moment ago, and would
+        # undo a sale that happened in the meantime.
+        product.save(update_fields=[*request.json, "updated_at"])
         product.refresh_from_db()
 
     return JsonResponse(product_detail_to_dict(product))
@@ -119,12 +122,14 @@ def product_image(request, pk):
     product = get_object_or_404(Product, pk=pk)
 
     if request.method == "DELETE":
-        product.image.delete()  # deletes the file and saves the product
+        product.image.delete(save=False)  # deletes the file on disk
+        product.save(update_fields=["image", "updated_at"])
         return HttpResponse(status=204)
 
     upload = request.FILES.get("image")
     validate_image(upload)
     # The old file stays on disk when an image is replaced. Step 18 fixes that.
     product.image = upload
-    product.save()  # writes the file to MEDIA_ROOT, then the path to the database
+    # Writes the file to MEDIA_ROOT, then its path to the database.
+    product.save(update_fields=["image", "updated_at"])
     return JsonResponse(product_detail_to_dict(product))
