@@ -219,3 +219,10 @@ empty database (change `DB_NAME` in `.env`) so the tables match the code.
 - **Why:** until now, the product list ran one extra query for every product. It works with 10 rows and falls over with 10,000.
 - **Try it:** `uv run manage.py compare_queries`
 - **Exercise:** do the "Step 16" questions in [docs/orm_exercises.md](docs/orm_exercises.md).
+
+#### Step 17: Middleware and logging
+
+- **Concepts:** function and class middleware, middleware order, `execute_wrapper`, `LOGGING`.
+- **Why:** some work applies to every request. Decorators are for some views, middleware is for all of them.
+- **Try it:** call any endpoint, then look at the `X-Request-ID` and `X-Query-Count` headers and at the server's log.
+- **Exercise:** write a middleware that answers 503 to everything while a `MAINTENANCE_MODE` setting is on.

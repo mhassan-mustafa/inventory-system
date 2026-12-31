@@ -46,6 +46,10 @@ INSTALLED_APPS = [
 # Every request passes through these from top to bottom, and every response
 # passes back through them from bottom to top.
 MIDDLEWARE = [
+    # Ours come first, so they also see responses made by the ones below, such
+    # as a failed CSRF check. request_id must run before the log uses the ID.
+    "core.middleware.request_id_middleware",
+    "core.middleware.RequestLogMiddleware",
     "django.middleware.security.SecurityMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
@@ -104,3 +108,21 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 # machine's disk (Django's default FileSystemStorage) and are not in Git.
 MEDIA_URL = "/media/"
 MEDIA_ROOT = Path(os.environ.get("MEDIA_ROOT", BASE_DIR / "media"))
+
+
+# --- Logging ----------------------------------------------------------------
+
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,  # keep Django's own loggers working
+    "formatters": {
+        "simple": {"format": "{asctime} {levelname} {name}: {message}", "style": "{"},
+    },
+    "handlers": {
+        "console": {"class": "logging.StreamHandler", "formatter": "simple"},
+    },
+    "loggers": {
+        # Covers every logger whose name starts with "inventory."
+        "inventory": {"handlers": ["console"], "level": "INFO"},
+    },
+}
