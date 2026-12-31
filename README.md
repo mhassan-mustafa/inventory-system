@@ -141,3 +141,10 @@ empty database (change `DB_NAME` in `.env`) so the tables match the code.
 - **Why:** real links often carry data. "Supplier X delivers product Y" also needs a cost price and a delivery time.
 - **Try it:** `migrate`, then `seed_data`, then open the detail page of a laptop. The list endpoint stays short, and the detail endpoint includes related records.
 - **Exercise:** do the "Step 8" questions in [docs/orm_exercises.md](docs/orm_exercises.md).
+
+#### Step 9: Class-based views
+
+- **Concepts:** `View`, `as_view()`, `dispatch()`, `BaseListView`, `BaseDetailView`, mixins, `method_decorator`.
+- **Why:** most of Django's generic views end in a template. Their `Base...` parents don't, so we can reuse the data-fetching half and return JSON. DRF's generic views are built on the same idea.
+- **Which style to use:** functions are easier to read when a view is unusual. Classes pay off when many views share the same behaviour.
+- **Exercise:** rewrite the category views as classes. Which version do you prefer, and why?
