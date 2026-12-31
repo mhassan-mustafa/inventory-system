@@ -9,6 +9,10 @@ class OrderQuerySet(models.QuerySet):
     def not_cancelled(self):
         return self.exclude(status=self.model.Status.CANCELLED)
 
+    def with_details(self):
+        """Load everything order_detail_to_dict() needs, up front."""
+        return self.select_related("customer").prefetch_related("items__product")
+
     def with_totals(self):
         """
         Add a total_amount attribute to every order, calculated by PostgreSQL.

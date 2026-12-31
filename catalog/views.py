@@ -87,7 +87,7 @@ def product_list(request):
         product.refresh_from_db()
         return JsonResponse(product_detail_to_dict(product), status=201)
 
-    products = filter_products(Product.objects.all(), request.GET)
+    products = filter_products(Product.objects.select_related("category"), request.GET)
     return paginated_response(request, products, product_to_dict)
 
 
@@ -95,7 +95,8 @@ def product_list(request):
 @api_errors
 @json_body
 def product_detail(request, pk):
-    product = get_object_or_404(Product, pk=pk)
+    # Also accepts a QuerySet, not only a model class.
+    product = get_object_or_404(Product.objects.with_details(), pk=pk)
 
     if request.method == "DELETE":
         product.delete()

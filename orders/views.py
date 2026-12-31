@@ -80,7 +80,7 @@ class CustomerDetailView(JsonDetailMixin, ApiView, BaseDetailView):
 class OrderListView(JsonListMixin, ApiView, BaseListView):
     def get_queryset(self):
         params = self.request.GET
-        orders = Order.objects.with_totals()
+        orders = Order.objects.with_totals().select_related("customer")
 
         status = get_choice(params, "status", Order.Status.values)
         if status is not None:
@@ -113,11 +113,12 @@ class OrderListView(JsonListMixin, ApiView, BaseListView):
         # The view reads the request and builds the response. The service
         # contains the actual work.
         order = place_order(customer, read_quantities(request.json["items"]), note=note)
+        order = Order.objects.with_details().get(pk=order.pk)
         return JsonResponse(order_detail_to_dict(order), status=201)
 
 
 class OrderDetailView(JsonDetailMixin, ApiView, BaseDetailView):
-    model = Order
+    queryset = Order.objects.with_details()
 
     def serialize(self, instance):
         return order_detail_to_dict(instance)
@@ -130,7 +131,8 @@ class OrderDetailView(JsonDetailMixin, ApiView, BaseDetailView):
 @api_errors
 def order_change_status(request, pk, new_status):
     get_object_or_404(Order, pk=pk)
-    order = change_status(pk, new_status)
+    change_status(pk, new_status)
+    order = Order.objects.with_details().get(pk=pk)
     return JsonResponse(order_detail_to_dict(order))
 
 

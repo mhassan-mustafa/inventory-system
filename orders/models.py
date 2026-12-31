@@ -51,6 +51,14 @@ class Order(TimeStampedModel):
 
     class Meta:
         ordering = ["-placed_at", "-pk"]
+        # An index is a sorted lookup table. It makes reading faster and every
+        # write a little slower, so add one for real queries, not just in case.
+        indexes = [
+            # /api/orders/ : newest first
+            models.Index(fields=["-placed_at"], name="order_placed_at_idx"),
+            # /api/orders/?status=pending : filter by status, then sort by date
+            models.Index(fields=["status", "-placed_at"], name="order_status_placed_idx"),
+        ]
 
     def __str__(self):
         return f"Order {self.pk} for {self.customer}"

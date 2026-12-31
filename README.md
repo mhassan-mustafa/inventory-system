@@ -212,3 +212,10 @@ empty database (change `DB_NAME` in `.env`) so the tables match the code.
 - **Changed behaviour:** products can no longer set `stock_quantity` directly. Use `/api/stock-movements/`.
 - **Try it:** `/api/reports/stock/`, `/api/reports/sales/` and `/api/stock-movements/?kind=sale`
 - **Exercise:** add a report with the revenue per customer city.
+
+#### Step 16: Query performance
+
+- **Concepts:** the N+1 problem, `select_related`, `prefetch_related`, database indexes, `explain()`.
+- **Why:** until now, the product list ran one extra query for every product. It works with 10 rows and falls over with 10,000.
+- **Try it:** `uv run manage.py compare_queries`
+- **Exercise:** do the "Step 16" questions in [docs/orm_exercises.md](docs/orm_exercises.md).

@@ -32,6 +32,10 @@ class StockMovement(models.Model):
 
     class Meta:
         ordering = ["-created_at", "-pk"]
+        indexes = [
+            # The history of one product, newest first
+            models.Index(fields=["product", "-created_at"], name="movement_product_created_idx"),
+        ]
 
     def __str__(self):
         return f"{self.quantity:+} {self.product}"

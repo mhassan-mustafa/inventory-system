@@ -23,7 +23,7 @@ MAX_QUANTITY = 100_000
 class StockMovementListView(JsonListMixin, ApiView, BaseListView):
     def get_queryset(self):
         params = self.request.GET
-        movements = StockMovement.objects.all()
+        movements = StockMovement.objects.select_related("product")
 
         product = get_int(params, "product")
         if product is not None:

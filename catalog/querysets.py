@@ -19,5 +19,18 @@ class ProductQuerySet(models.QuerySet):
         # The same rule as Product.is_low_stock, but evaluated by PostgreSQL.
         return self.filter(stock_quantity__lte=F("reorder_level"))
 
+    def with_details(self):
+        """
+        Load everything product_detail_to_dict() needs, up front.
+
+        select_related: a JOIN in the same query. For relations that lead to
+        ONE object (ForeignKey, OneToOneField).
+        prefetch_related: one extra query, matched up in Python. For relations
+        that lead to MANY objects (reverse ForeignKey, ManyToManyField).
+        """
+        return self.select_related("category", "specification").prefetch_related(
+            "supplier_links__supplier"
+        )
+
     def well_stocked(self):
         return self.filter(stock_quantity__gt=F("reorder_level"))

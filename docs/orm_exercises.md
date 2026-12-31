@@ -171,3 +171,31 @@ Category.objects.annotate(average=Avg("products__price")).values("name", "averag
 Use two separate queries, or a `Subquery` for each sum.
 
 </details>
+
+## Step 16: Query performance
+
+1. Count the queries in this loop. Then fix it with one extra call.
+
+   ```python
+   from django.db import connection, reset_queries
+
+   reset_queries()
+   for order in Order.objects.all()[:10]:
+       print(order.customer.name)
+   len(connection.queries)    # recorded only while DEBUG is True
+   ```
+
+2. Why can't `select_related` load `order.items`?
+3. Compare `Order.objects.filter(status="pending").explain()` before and after disabling
+   sequential scans: `connection.cursor().execute("SET enable_seqscan = off")`.
+
+<details><summary>Answers</summary>
+
+1. 11 queries: one for the orders, and one per order for its customer. With
+   `Order.objects.select_related("customer")[:10]` it is 1.
+2. It uses a JOIN, which would repeat the order for every item. `prefetch_related` runs a second query instead.
+3. With only 40 rows, PostgreSQL reads the whole table because that is faster than using
+   the index. Indexes start to matter with thousands of rows. Run
+   `SET enable_seqscan = on` afterwards, or restart the shell.
+
+</details>
