@@ -68,3 +68,13 @@ empty database (change `DB_NAME` in `.env`) so the tables match the code.
   `config/urls.py` is the starting point for URLs, `config/wsgi.py` is for web servers.
 - **Exercise:** remove `SECRET_KEY` from `.env` and run `check`. Why is failing at
   startup better than failing later?
+
+#### Step 2: First views and the request-response cycle
+
+- **Concepts:** function-based views, `path()`, `include()`, URL namespaces, `HttpRequest`, `JsonResponse`.
+- **Why:** every later feature follows the same path:
+  request → middleware → `config/urls.py` → app `urls.py` → view → response → middleware.
+- **Try it:** run `uv run manage.py runserver`, then open
+  <http://localhost:8000/api/health/> and
+  <http://localhost:8000/api/request-info/Ali/?tag=a&tag=b>.
+- **Exercise:** add `/api/square/<int:number>/`. What happens when you request `/api/square/abc/`, and why?

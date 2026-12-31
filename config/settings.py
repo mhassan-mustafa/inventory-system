@@ -35,7 +35,9 @@ ALLOWED_HOSTS = [
 # Django's defaults also include admin, auth, contenttypes, sessions and
 # messages. They all exist to support logged-in users, which this project
 # leaves for a later phase, so they are not installed.
-INSTALLED_APPS = []
+INSTALLED_APPS = [
+    "core",
+]
 
 # Every request passes through these from top to bottom, and every response
 # passes back through them from bottom to top.
