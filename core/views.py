@@ -57,3 +57,16 @@ def csrf_failure(request, reason=""):
     return JsonResponse(
         {"errors": {"csrf": [f"{reason} Get a token from /api/csrf/ first."]}}, status=403
     )
+
+
+# Django calls these for errors raised outside our views, such as an unknown
+# URL. They are used only when DEBUG is False. With DEBUG on, you get Django's
+# detailed HTML error page instead.
+
+
+def not_found(request, exception):
+    return JsonResponse({"errors": {"non_field_errors": ["Not found."]}}, status=404)
+
+
+def server_error(request):
+    return JsonResponse({"errors": {"non_field_errors": ["Internal server error."]}}, status=500)

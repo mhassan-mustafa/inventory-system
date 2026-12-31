@@ -125,3 +125,10 @@ empty database (change `DB_NAME` in `.env`) so the tables match the code.
   ```
 
 - **Exercise:** send a POST without the header, then a product with a negative price and an unknown field. Look at each status code.
+
+#### Step 7: Decorators
+
+- **Concepts:** built-in `require_http_methods`, custom decorators, decorators with arguments, `functools.wraps`, `handler404` and `handler500`.
+- **Why:** compare `catalog/views.py` before and after with `git show step-07`. The views now contain only what is unique to them.
+- **Exercise:** swap `@api_errors` and `@json_body` on one view, then send invalid JSON. Explain the result.
+- **Exercise:** write a `@log_call` decorator that prints the view's name and how long it took.

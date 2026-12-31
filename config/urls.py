@@ -11,3 +11,7 @@ urlpatterns = [
     path("api/", include("core.urls")),
     path("api/", include("catalog.urls")),
 ]
+
+# Django looks for these exact names in the root URL configuration.
+handler404 = "core.views.not_found"
+handler500 = "core.views.server_error"
