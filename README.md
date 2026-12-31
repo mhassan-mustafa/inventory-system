@@ -78,3 +78,18 @@ empty database (change `DB_NAME` in `.env`) so the tables match the code.
   <http://localhost:8000/api/health/> and
   <http://localhost:8000/api/request-info/Ali/?tag=a&tag=b>.
 - **Exercise:** add `/api/square/<int:number>/`. What happens when you request `/api/square/abc/`, and why?
+
+#### Step 3: Models and migrations
+
+- **Concepts:** models, field types, `ForeignKey` and `on_delete`, abstract models, constraints, model properties, migrations.
+- **Why:** models describe the data in Python. Migrations turn each change into SQL that every developer can apply in the same order.
+- **Try it:**
+
+  ```bash
+  uv run manage.py sqlmigrate catalog 0001   # the SQL Django will run
+  uv run manage.py migrate                   # apply it
+  uv run manage.py showmigrations            # see what has been applied
+  ```
+
+- **Exercise:** in the shell, try to delete a category that has products. Then find the
+  `CHECK` constraints in the output of `sqlmigrate`. Which one did we not write ourselves?

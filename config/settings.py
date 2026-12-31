@@ -37,6 +37,7 @@ ALLOWED_HOSTS = [
 # leaves for a later phase, so they are not installed.
 INSTALLED_APPS = [
     "core",
+    "catalog",
 ]
 
 # Every request passes through these from top to bottom, and every response
